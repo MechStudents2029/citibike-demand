@@ -78,7 +78,7 @@ def eda(panel: pd.DataFrame, stations: pd.DataFrame, stats: dict, train: pd.Data
     both = piv.dropna()
     w = df[df.cls == "rainy"].groupby(["dow", "hod"]).size().reindex(both.index)
     rain["matched_slots_with_both"] = int(len(both))
-    rain["X
+    rain["matched_rainy_vs_dry_pct"] = r(100 * (np.average(both["rainy"], weights=w) / np.average(both["dry"], weights=w) - 1), 2)
 
     # daily system-wide departures (all stations)
     daily = pd.Series(stats["daily_departures_all_stations"], dtype=float)
