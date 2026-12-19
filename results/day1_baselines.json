@@ -1,0 +1,649 @@
+{
+  "dataset": {
+    "months": [
+      "202610",
+      "202611"
+    ],
+    "trip_rows": 8818083,
+    "started_at_min": "2026-10-01 00:00:00.436000",
+    "started_at_max": "2026-11-30 23:59:55.482000",
+    "stations": 150,
+    "hours": 1464,
+    "panel_rows": 219600,
+    "panel_departures_top_stations": 2476991,
+    "panel_arrivals_top_stations": 2479068,
+    "top_stations_share_of_station_events": 0.2815,
+    "data_quality": {
+      "departures_missing_station": 4735,
+      "arrivals_missing_station": 26571,
+      "arrivals_after_window": 272,
+      "stations_in_trips": 2472,
+      "trip_stations_not_in_gbfs": 21,
+      "gbfs_stations": 2521,
+      "gbfs_stations_capacity_zero": 24,
+      "panel_weather_missing": 0
+    },
+    "capacity_range_top_stations": [
+      23,
+      120
+    ]
+  },
+  "split": {
+    "train": {
+      "start": "2026-10-01 00:00:00",
+      "end": "2026-11-16 23:00:00",
+      "days": 47,
+      "rows": 169200
+    },
+    "test": {
+      "start": "2026-11-17 00:00:00",
+      "end": "2026-11-30 23:00:00",
+      "days": 14,
+      "rows": 50400
+    }
+  },
+  "risk_threshold": 0.2,
+  "baselines": {
+    "same_hour_yesterday": {
+      "departures": {
+        "mae": 4.5468,
+        "rmse": 7.0115,
+        "wape": 0.5256
+      },
+      "arrivals": {
+        "mae": 4.5722,
+        "rmse": 7.1232,
+        "wape": 0.5283
+      },
+      "net_flow": {
+        "mae": 4.1906,
+        "rmse": 6.3747
+      },
+      "imbalance_ratio": {
+        "mae": 0.07064,
+        "rmse": 0.10894
+      },
+      "risk": {
+        "0.10": {
+          "drain_risk": {
+            "precision": 0.3178,
+            "recall": 0.3227,
+            "f1": 0.3203,
+            "base_rate": 0.0898,
+            "positives": 4527,
+            "predicted_positives": 4597,
+            "tp": 1461,
+            "fp": 3136,
+            "fn": 3066,
+            "tn": 42737,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.3211,
+            "recall": 0.3259,
+            "f1": 0.3235,
+            "base_rate": 0.0903,
+            "positives": 4551,
+            "predicted_positives": 4618,
+            "tp": 1483,
+            "fp": 3135,
+            "fn": 3068,
+            "tn": 42714,
+            "n": 50400
+          }
+        },
+        "0.15": {
+          "drain_risk": {
+            "precision": 0.3018,
+            "recall": 0.3128,
+            "f1": 0.3072,
+            "base_rate": 0.0457,
+            "positives": 2302,
+            "predicted_positives": 2386,
+            "tp": 720,
+            "fp": 1666,
+            "fn": 1582,
+            "tn": 46432,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.3023,
+            "recall": 0.3093,
+            "f1": 0.3058,
+            "base_rate": 0.0498,
+            "positives": 2509,
+            "predicted_positives": 2567,
+            "tp": 776,
+            "fp": 1791,
+            "fn": 1733,
+            "tn": 46100,
+            "n": 50400
+          }
+        },
+        "0.20": {
+          "drain_risk": {
+            "precision": 0.2926,
+            "recall": 0.2998,
+            "f1": 0.2961,
+            "base_rate": 0.0258,
+            "positives": 1301,
+            "predicted_positives": 1333,
+            "tp": 390,
+            "fp": 943,
+            "fn": 911,
+            "tn": 48156,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2924,
+            "recall": 0.298,
+            "f1": 0.2951,
+            "base_rate": 0.0301,
+            "positives": 1517,
+            "predicted_positives": 1546,
+            "tp": 452,
+            "fp": 1094,
+            "fn": 1065,
+            "tn": 47789,
+            "n": 50400
+          }
+        },
+        "0.25": {
+          "drain_risk": {
+            "precision": 0.3086,
+            "recall": 0.3185,
+            "f1": 0.3135,
+            "base_rate": 0.0148,
+            "positives": 744,
+            "predicted_positives": 768,
+            "tp": 237,
+            "fp": 531,
+            "fn": 507,
+            "tn": 49125,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2988,
+            "recall": 0.3103,
+            "f1": 0.3045,
+            "base_rate": 0.0181,
+            "positives": 912,
+            "predicted_positives": 947,
+            "tp": 283,
+            "fp": 664,
+            "fn": 629,
+            "tn": 48824,
+            "n": 50400
+          }
+        }
+      }
+    },
+    "same_hour_last_week": {
+      "departures": {
+        "mae": 6.0173,
+        "rmse": 9.4651,
+        "wape": 0.6956
+      },
+      "arrivals": {
+        "mae": 6.0271,
+        "rmse": 9.5592,
+        "wape": 0.6964
+      },
+      "net_flow": {
+        "mae": 4.5478,
+        "rmse": 6.917
+      },
+      "imbalance_ratio": {
+        "mae": 0.07602,
+        "rmse": 0.1164
+      },
+      "risk": {
+        "0.10": {
+          "drain_risk": {
+            "precision": 0.2985,
+            "recall": 0.3583,
+            "f1": 0.3257,
+            "base_rate": 0.0898,
+            "positives": 4527,
+            "predicted_positives": 5434,
+            "tp": 1622,
+            "fp": 3812,
+            "fn": 2905,
+            "tn": 42061,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2948,
+            "recall": 0.3483,
+            "f1": 0.3193,
+            "base_rate": 0.0903,
+            "positives": 4551,
+            "predicted_positives": 5377,
+            "tp": 1585,
+            "fp": 3792,
+            "fn": 2966,
+            "tn": 42057,
+            "n": 50400
+          }
+        },
+        "0.15": {
+          "drain_risk": {
+            "precision": 0.2629,
+            "recall": 0.3388,
+            "f1": 0.2961,
+            "base_rate": 0.0457,
+            "positives": 2302,
+            "predicted_positives": 2967,
+            "tp": 780,
+            "fp": 2187,
+            "fn": 1522,
+            "tn": 45911,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2628,
+            "recall": 0.3304,
+            "f1": 0.2927,
+            "base_rate": 0.0498,
+            "positives": 2509,
+            "predicted_positives": 3155,
+            "tp": 829,
+            "fp": 2326,
+            "fn": 1680,
+            "tn": 45565,
+            "n": 50400
+          }
+        },
+        "0.20": {
+          "drain_risk": {
+            "precision": 0.2555,
+            "recall": 0.3374,
+            "f1": 0.2908,
+            "base_rate": 0.0258,
+            "positives": 1301,
+            "predicted_positives": 1718,
+            "tp": 439,
+            "fp": 1279,
+            "fn": 862,
+            "tn": 47820,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2544,
+            "recall": 0.3309,
+            "f1": 0.2877,
+            "base_rate": 0.0301,
+            "positives": 1517,
+            "predicted_positives": 1973,
+            "tp": 502,
+            "fp": 1471,
+            "fn": 1015,
+            "tn": 47412,
+            "n": 50400
+          }
+        },
+        "0.25": {
+          "drain_risk": {
+            "precision": 0.2529,
+            "recall": 0.3508,
+            "f1": 0.2939,
+            "base_rate": 0.0148,
+            "positives": 744,
+            "predicted_positives": 1032,
+            "tp": 261,
+            "fp": 771,
+            "fn": 483,
+            "tn": 48885,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.2337,
+            "recall": 0.3224,
+            "f1": 0.271,
+            "base_rate": 0.0181,
+            "positives": 912,
+            "predicted_positives": 1258,
+            "tp": 294,
+            "fp": 964,
+            "fn": 618,
+            "tn": 48524,
+            "n": 50400
+          }
+        }
+      }
+    },
+    "station_hour_of_week_mean": {
+      "departures": {
+        "mae": 5.2668,
+        "rmse": 8.4281,
+        "wape": 0.6088
+      },
+      "arrivals": {
+        "mae": 5.2656,
+        "rmse": 8.4893,
+        "wape": 0.6084
+      },
+      "net_flow": {
+        "mae": 3.596,
+        "rmse": 5.5597
+      },
+      "imbalance_ratio": {
+        "mae": 0.0597,
+        "rmse": 0.09135
+      },
+      "risk": {
+        "0.10": {
+          "drain_risk": {
+            "precision": 0.4307,
+            "recall": 0.3196,
+            "f1": 0.3669,
+            "base_rate": 0.0898,
+            "positives": 4527,
+            "predicted_positives": 3360,
+            "tp": 1447,
+            "fp": 1913,
+            "fn": 3080,
+            "tn": 43960,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.4471,
+            "recall": 0.3511,
+            "f1": 0.3934,
+            "base_rate": 0.0903,
+            "positives": 4551,
+            "predicted_positives": 3574,
+            "tp": 1598,
+            "fp": 1976,
+            "fn": 2953,
+            "tn": 43873,
+            "n": 50400
+          }
+        },
+        "0.15": {
+          "drain_risk": {
+            "precision": 0.4201,
+            "recall": 0.331,
+            "f1": 0.3703,
+            "base_rate": 0.0457,
+            "positives": 2302,
+            "predicted_positives": 1814,
+            "tp": 762,
+            "fp": 1052,
+            "fn": 1540,
+            "tn": 47046,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.4449,
+            "recall": 0.3475,
+            "f1": 0.3902,
+            "base_rate": 0.0498,
+            "positives": 2509,
+            "predicted_positives": 1960,
+            "tp": 872,
+            "fp": 1088,
+            "fn": 1637,
+            "tn": 46803,
+            "n": 50400
+          }
+        },
+        "0.20": {
+          "drain_risk": {
+            "precision": 0.4266,
+            "recall": 0.3482,
+            "f1": 0.3834,
+            "base_rate": 0.0258,
+            "positives": 1301,
+            "predicted_positives": 1062,
+            "tp": 453,
+            "fp": 609,
+            "fn": 848,
+            "tn": 48490,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.4363,
+            "recall": 0.3434,
+            "f1": 0.3844,
+            "base_rate": 0.0301,
+            "positives": 1517,
+            "predicted_positives": 1194,
+            "tp": 521,
+            "fp": 673,
+            "fn": 996,
+            "tn": 48210,
+            "n": 50400
+          }
+        },
+        "0.25": {
+          "drain_risk": {
+            "precision": 0.4412,
+            "recall": 0.3629,
+            "f1": 0.3982,
+            "base_rate": 0.0148,
+            "positives": 744,
+            "predicted_positives": 612,
+            "tp": 270,
+            "fp": 342,
+            "fn": 474,
+            "tn": 49314,
+            "n": 50400
+          },
+          "fill_risk": {
+            "precision": 0.4214,
+            "recall": 0.3586,
+            "f1": 0.3874,
+            "base_rate": 0.0181,
+            "positives": 912,
+            "predicted_positives": 776,
+            "tp": 327,
+            "fp": 449,
+            "fn": 585,
+            "tn": 49039,
+            "n": 50400
+          }
+        }
+      }
+    }
+  },
+  "risk_base_rates": {
+    "train": {
+      "0.10": {
+        "drain_risk": 0.11595,
+        "fill_risk": 0.1165,
+        "drain_positives": 19618,
+        "fill_positives": 19711
+      },
+      "0.15": {
+        "drain_risk": 0.06619,
+        "fill_risk": 0.06882,
+        "drain_positives": 11199,
+        "fill_positives": 11644
+      },
+      "0.20": {
+        "drain_risk": 0.04028,
+        "fill_risk": 0.04385,
+        "drain_positives": 6815,
+        "fill_positives": 7419
+      },
+      "0.25": {
+        "drain_risk": 0.02503,
+        "fill_risk": 0.02849,
+        "drain_positives": 4235,
+        "fill_positives": 4820
+      }
+    },
+    "test": {
+      "0.10": {
+        "drain_risk": 0.08982,
+        "fill_risk": 0.0903,
+        "drain_positives": 4527,
+        "fill_positives": 4551
+      },
+      "0.15": {
+        "drain_risk": 0.04567,
+        "fill_risk": 0.04978,
+        "drain_positives": 2302,
+        "fill_positives": 2509
+      },
+      "0.20": {
+        "drain_risk": 0.02581,
+        "fill_risk": 0.0301,
+        "drain_positives": 1301,
+        "fill_positives": 1517
+      },
+      "0.25": {
+        "drain_risk": 0.01476,
+        "fill_risk": 0.0181,
+        "drain_positives": 744,
+        "fill_positives": 912
+      }
+    }
+  },
+  "eda": {
+    "trips_processed": 8818083,
+    "rideable_type_counts": {
+      "electric_bike": 6486662,
+      "classic_bike": 2331421
+    },
+    "ebike_share_pct": 73.56,
+    "classic_share_pct": 26.44,
+    "monthly_departures_all_stations": {
+      "october_total": 5088365,
+      "november_total": 3729718
+    },
+    "weekday_pattern": {
+      "mean_daily_departures_by_weekday": {
+        "Mon": 143337.7,
+        "Tue": 160159.1,
+        "Wed": 161993.1,
+        "Thu": 149755.8,
+        "Fri": 141181.6,
+        "Sat": 148221.3,
+        "Sun": 110933.1
+      }
+    },
+    "rain": {
+      "definition": "rainy hour: precip_mm >= 1.0; dry hour: precip_mm == 0; scope: departures at the top-150 stations",
+      "rainy_hours": 48,
+      "dry_hours": 1321,
+      "light_hours_between": 95,
+      "mean_departures_per_hour_rainy": 638.48,
+      "mean_departures_per_hour_dry": 1775.61,
+      "rainy_vs_dry_pct": -64.04,
+      "matched_slots_with_both": 39,
+      "matched_rainy_vs_dry_pct": -73.4
+    },
+    "thanksgiving": {
+      "thanksgiving_week": "2026-11-23 to 2026-11-29 (Thanksgiving Day: Thu 2026-11-26)",
+      "thanksgiving_week_total": 600225,
+      "prior_week_total": 1004001,
+      "thanksgiving_day": 14775,
+      "thanksgiving_week_vs_prior_week_pct": -40.22,
+      "thanksgiving_day_vs_prior_thursday_pct": -90.64,
+      "daily": {
+        "2026-11-16": 126141,
+        "2026-11-17": 143508,
+        "2026-11-18": 155216,
+        "2026-11-19": 157895,
+        "2026-11-20": 164192,
+        "2026-11-21": 149652,
+        "2026-11-22": 107397,
+        "2026-11-23": 138663,
+        "2026-11-24": 119911,
+        "2026-11-25": 97262,
+        "2026-11-26": 14775,
+        "2026-11-27": 53625,
+        "2026-11-28": 80956,
+        "2026-11-29": 95033,
+        "2026-11-30": 103195
+      }
+    },
+    "morning_commute_window": "weekdays, hours starting 06:00-09:00, training period 2026-10-01..2026-11-16",
+    "top5_morning_drain_stations": [
+      {
+        "station_id": "6756.01",
+        "name": "W 43 St & 10 Ave",
+        "capacity": 117,
+        "mean_morning_net_flow": -21.16,
+        "mean_morning_imbalance_ratio": -0.1808
+      },
+      {
+        "station_id": "5659.05",
+        "name": "E 10 St & Ave A",
+        "capacity": 107,
+        "mean_morning_net_flow": -16.7,
+        "mean_morning_imbalance_ratio": -0.1561
+      },
+      {
+        "station_id": "5515.02",
+        "name": "E 2 St & Ave B",
+        "capacity": 85,
+        "mean_morning_net_flow": -15.52,
+        "mean_morning_imbalance_ratio": -0.1826
+      },
+      {
+        "station_id": "6756.05",
+        "name": "W 44 St & 11 Ave",
+        "capacity": 79,
+        "mean_morning_net_flow": -14.39,
+        "mean_morning_imbalance_ratio": -0.1821
+      },
+      {
+        "station_id": "6765.01",
+        "name": "12 Ave & W 40 St",
+        "capacity": 76,
+        "mean_morning_net_flow": -13.59,
+        "mean_morning_imbalance_ratio": -0.1788
+      }
+    ],
+    "top5_morning_fill_stations": [
+      {
+        "station_id": "6492.08",
+        "name": "9 Ave & W 33 St",
+        "capacity": 94,
+        "mean_morning_net_flow": 33.03,
+        "mean_morning_imbalance_ratio": 0.3514
+      },
+      {
+        "station_id": "5470.12",
+        "name": "North Moore St & Greenwich St",
+        "capacity": 44,
+        "mean_morning_net_flow": 25.89,
+        "mean_morning_imbalance_ratio": 0.5883
+      },
+      {
+        "station_id": "6822.09",
+        "name": "1 Ave & E 68 St",
+        "capacity": 63,
+        "mean_morning_net_flow": 19.92,
+        "mean_morning_imbalance_ratio": 0.3163
+      },
+      {
+        "station_id": "6708.04",
+        "name": "Broadway & W 48 St",
+        "capacity": 103,
+        "mean_morning_net_flow": 19.02,
+        "mean_morning_imbalance_ratio": 0.1846
+      },
+      {
+        "station_id": "6173.08",
+        "name": "Broadway & W 25 St",
+        "capacity": 109,
+        "mean_morning_net_flow": 18.79,
+        "mean_morning_imbalance_ratio": 0.1724
+      }
+    ],
+    "dst_fallback": {
+      "note": "2026-11-01 01:00 wall-clock bucket merges both passes of the repeated hour",
+      "top150_departures_2026_11_01_01": 2577,
+      "top150_departures_2026_10_25_01": 767,
+      "top150_departures_2026_11_08_01": 677
+    },
+    "temp_c_range": [
+      -0.5,
+      28.7
+    ]
+  }
+}

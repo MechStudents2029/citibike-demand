@@ -1,0 +1,1352 @@
+[
+  {
+    "rank":1,
+    "station_id":"6140.05",
+    "total_trips":64618,
+    "name":"W 21 St & 6 Ave",
+    "lat":40.74173969,
+    "lon":-73.99415556,
+    "capacity":74
+  },
+  {
+    "rank":2,
+    "station_id":"6233.04",
+    "total_trips":59890,
+    "name":"Pier 61 at Chelsea Piers",
+    "lat":40.746872,
+    "lon":-74.00821,
+    "capacity":43
+  },
+  {
+    "rank":3,
+    "station_id":"5980.10",
+    "total_trips":54193,
+    "name":"E 17 St & Broadway",
+    "lat":40.737006,
+    "lon":-73.990134,
+    "capacity":78
+  },
+  {
+    "rank":4,
+    "station_id":"6331.01",
+    "total_trips":53524,
+    "name":"W 31 St & 7 Ave",
+    "lat":40.749156,
+    "lon":-73.9916,
+    "capacity":84
+  },
+  {
+    "rank":5,
+    "station_id":"6432.09",
+    "total_trips":52759,
+    "name":"Park Ave & E 42 St",
+    "lat":40.751873,
+    "lon":-73.977706,
+    "capacity":83
+  },
+  {
+    "rank":6,
+    "station_id":"6492.08",
+    "total_trips":52288,
+    "name":"9 Ave & W 33 St",
+    "lat":40.752568,
+    "lon":-73.996765,
+    "capacity":94
+  },
+  {
+    "rank":7,
+    "station_id":"6948.10",
+    "total_trips":52084,
+    "name":"Broadway & W 58 St",
+    "lat":40.76695317,
+    "lon":-73.98169333,
+    "capacity":79
+  },
+  {
+    "rank":8,
+    "station_id":"5905.12",
+    "total_trips":52054,
+    "name":"Broadway & E 14 St",
+    "lat":40.73454567,
+    "lon":-73.99074142,
+    "capacity":114
+  },
+  {
+    "rank":9,
+    "station_id":"6072.06",
+    "total_trips":48599,
+    "name":"Greenwich Ave & 8 Ave",
+    "lat":40.7390169121,
+    "lon":-74.0026376103,
+    "capacity":75
+  },
+  {
+    "rank":10,
+    "station_id":"5905.14",
+    "total_trips":46097,
+    "name":"University Pl & E 14 St",
+    "lat":40.734814,
+    "lon":-73.992085,
+    "capacity":61
+  },
+  {
+    "rank":11,
+    "station_id":"6459.04",
+    "total_trips":45965,
+    "name":"10 Ave & W 28 St",
+    "lat":40.75066386,
+    "lon":-74.00176802,
+    "capacity":69
+  },
+  {
+    "rank":12,
+    "station_id":"6364.07",
+    "total_trips":45297,
+    "name":"6 Ave & W 33 St",
+    "lat":40.74901271,
+    "lon":-73.98848395,
+    "capacity":78
+  },
+  {
+    "rank":13,
+    "station_id":"6173.08",
+    "total_trips":45139,
+    "name":"Broadway & W 25 St",
+    "lat":40.7428687731,
+    "lon":-73.9891862869,
+    "capacity":109
+  },
+  {
+    "rank":14,
+    "station_id":"5492.05",
+    "total_trips":44277,
+    "name":"Cleveland Pl & Spring St",
+    "lat":40.7221037867,
+    "lon":-73.9972490072,
+    "capacity":33
+  },
+  {
+    "rank":15,
+    "station_id":"6912.01",
+    "total_trips":42665,
+    "name":"7 Ave & Central Park S",
+    "lat":40.7667405591,
+    "lon":-73.9790689945,
+    "capacity":81
+  },
+  {
+    "rank":16,
+    "station_id":"6726.01",
+    "total_trips":42566,
+    "name":"11 Ave & W 41 St",
+    "lat":40.76030096,
+    "lon":-73.99884222,
+    "capacity":55
+  },
+  {
+    "rank":17,
+    "station_id":"5779.11",
+    "total_trips":42473,
+    "name":"Ave A & E 14 St",
+    "lat":40.73031071,
+    "lon":-73.9804717898,
+    "capacity":41
+  },
+  {
+    "rank":18,
+    "station_id":"6450.05",
+    "total_trips":42038,
+    "name":"8 Ave & W 31 St",
+    "lat":40.750585347,
+    "lon":-73.9946848154,
+    "capacity":97
+  },
+  {
+    "rank":19,
+    "station_id":"6602.03",
+    "total_trips":42035,
+    "name":"W 41 St & 8 Ave",
+    "lat":40.75640548,
+    "lon":-73.9900262,
+    "capacity":105
+  },
+  {
+    "rank":20,
+    "station_id":"6289.06",
+    "total_trips":41275,
+    "name":"Broadway & W 29 St",
+    "lat":40.7462009,
+    "lon":-73.98855723,
+    "capacity":101
+  },
+  {
+    "rank":21,
+    "station_id":"5880.02",
+    "total_trips":41145,
+    "name":"W 4 St & 7 Ave S",
+    "lat":40.73401143,
+    "lon":-74.00293877,
+    "capacity":60
+  },
+  {
+    "rank":22,
+    "station_id":"5712.10",
+    "total_trips":40701,
+    "name":"Lafayette St & Astor Pl",
+    "lat":40.729738,
+    "lon":-73.991618,
+    "capacity":105
+  },
+  {
+    "rank":23,
+    "station_id":"5340.01",
+    "total_trips":40600,
+    "name":"N 7 St & Driggs Ave",
+    "lat":40.716967,
+    "lon":-73.956388,
+    "capacity":53
+  },
+  {
+    "rank":24,
+    "station_id":"6526.05",
+    "total_trips":40258,
+    "name":"8 Ave & W 38 St",
+    "lat":40.75461,
+    "lon":-73.99177,
+    "capacity":65
+  },
+  {
+    "rank":25,
+    "station_id":"5712.03",
+    "total_trips":40133,
+    "name":"Cooper Square & Astor Pl",
+    "lat":40.7295149622,
+    "lon":-73.990752697,
+    "capacity":87
+  },
+  {
+    "rank":26,
+    "station_id":"6039.06",
+    "total_trips":39988,
+    "name":"Washington St & Gansevoort St",
+    "lat":40.739323,
+    "lon":-74.008119,
+    "capacity":51
+  },
+  {
+    "rank":27,
+    "station_id":"6098.10",
+    "total_trips":39978,
+    "name":"Broadway & E 21 St",
+    "lat":40.7398884086,
+    "lon":-73.9895859361,
+    "capacity":54
+  },
+  {
+    "rank":28,
+    "station_id":"5276.04",
+    "total_trips":39829,
+    "name":"S 2 St & Kent Ave",
+    "lat":40.714731,
+    "lon":-73.966612,
+    "capacity":47
+  },
+  {
+    "rank":29,
+    "station_id":"6822.09",
+    "total_trips":39456,
+    "name":"1 Ave & E 68 St",
+    "lat":40.76500525,
+    "lon":-73.95818491,
+    "capacity":63
+  },
+  {
+    "rank":30,
+    "station_id":"6197.08",
+    "total_trips":39380,
+    "name":"E 33 St & 1 Ave",
+    "lat":40.7432268143,
+    "lon":-73.9744978398,
+    "capacity":83
+  },
+  {
+    "rank":31,
+    "station_id":"5374.01",
+    "total_trips":39176,
+    "name":"Norfolk St & Broome St",
+    "lat":40.7172274,
+    "lon":-73.98802084,
+    "capacity":59
+  },
+  {
+    "rank":32,
+    "station_id":"6072.11",
+    "total_trips":39139,
+    "name":"8 Ave & W 16 St",
+    "lat":40.740983,
+    "lon":-74.001702,
+    "capacity":36
+  },
+  {
+    "rank":33,
+    "station_id":"6157.04",
+    "total_trips":38819,
+    "name":"10 Ave & W 14 St",
+    "lat":40.7419815999,
+    "lon":-74.0083158016,
+    "capacity":81
+  },
+  {
+    "rank":34,
+    "station_id":"5763.03",
+    "total_trips":38809,
+    "name":"Carmine St & 6 Ave",
+    "lat":40.73038599,
+    "lon":-74.00214988,
+    "capacity":63
+  },
+  {
+    "rank":35,
+    "station_id":"6459.07",
+    "total_trips":38792,
+    "name":"W 30 St & 10 Ave",
+    "lat":40.752694,
+    "lon":-74.002353,
+    "capacity":56
+  },
+  {
+    "rank":36,
+    "station_id":"6257.03",
+    "total_trips":38616,
+    "name":"W 24 St & 7 Ave",
+    "lat":40.74487634,
+    "lon":-73.99529885,
+    "capacity":79
+  },
+  {
+    "rank":37,
+    "station_id":"5679.08",
+    "total_trips":38564,
+    "name":"Bleecker St & Crosby St",
+    "lat":40.7261560498,
+    "lon":-73.9951018989,
+    "capacity":63
+  },
+  {
+    "rank":38,
+    "station_id":"5308.04",
+    "total_trips":38539,
+    "name":"Metropolitan Ave & Bedford Ave",
+    "lat":40.71534825,
+    "lon":-73.96024116,
+    "capacity":54
+  },
+  {
+    "rank":39,
+    "station_id":"6756.01",
+    "total_trips":38154,
+    "name":"W 43 St & 10 Ave",
+    "lat":40.76009437,
+    "lon":-73.99461843,
+    "capacity":117
+  },
+  {
+    "rank":40,
+    "station_id":"5989.02",
+    "total_trips":37969,
+    "name":"W 15 St & 6 Ave",
+    "lat":40.7380461425,
+    "lon":-73.9964295924,
+    "capacity":75
+  },
+  {
+    "rank":41,
+    "station_id":"6747.07",
+    "total_trips":37897,
+    "name":"8 Ave & W 49 St",
+    "lat":40.7617122791,
+    "lon":-73.9865510166,
+    "capacity":65
+  },
+  {
+    "rank":42,
+    "station_id":"5204.05",
+    "total_trips":37858,
+    "name":"S 4 St & Wythe Ave",
+    "lat":40.71285887,
+    "lon":-73.96590294,
+    "capacity":37
+  },
+  {
+    "rank":43,
+    "station_id":"5593.01",
+    "total_trips":37016,
+    "name":"E 1 St & 1 Ave",
+    "lat":40.7233559796,
+    "lon":-73.9886498451,
+    "capacity":75
+  },
+  {
+    "rank":44,
+    "station_id":"6876.04",
+    "total_trips":36510,
+    "name":"Central Park S & 6 Ave",
+    "lat":40.76590936,
+    "lon":-73.97634151,
+    "capacity":73
+  },
+  {
+    "rank":45,
+    "station_id":"5382.06",
+    "total_trips":36045,
+    "name":"Grand St & Elizabeth St",
+    "lat":40.718822,
+    "lon":-73.99596,
+    "capacity":45
+  },
+  {
+    "rank":46,
+    "station_id":"6611.02",
+    "total_trips":35984,
+    "name":"W 37 St & 10 Ave",
+    "lat":40.75660359,
+    "lon":-73.9979009,
+    "capacity":39
+  },
+  {
+    "rank":47,
+    "station_id":"6239.08",
+    "total_trips":35809,
+    "name":"E 31 St & 3 Ave",
+    "lat":40.74394314,
+    "lon":-73.97966069,
+    "capacity":65
+  },
+  {
+    "rank":48,
+    "station_id":"5379.10",
+    "total_trips":35793,
+    "name":"N 6 St & Bedford Ave",
+    "lat":40.71745169,
+    "lon":-73.95850939,
+    "capacity":48
+  },
+  {
+    "rank":49,
+    "station_id":"6266.06",
+    "total_trips":34302,
+    "name":"9 Ave & W 22 St",
+    "lat":40.7454973,
+    "lon":-74.00197139,
+    "capacity":84
+  },
+  {
+    "rank":50,
+    "station_id":"6257.06",
+    "total_trips":34094,
+    "name":"W 27 St & 7 Ave",
+    "lat":40.74665,
+    "lon":-73.99392,
+    "capacity":75
+  },
+  {
+    "rank":51,
+    "station_id":"7116.04",
+    "total_trips":33642,
+    "name":"W 67 St & Broadway",
+    "lat":40.77492513,
+    "lon":-73.98266566,
+    "capacity":31
+  },
+  {
+    "rank":52,
+    "station_id":"6765.01",
+    "total_trips":33557,
+    "name":"12 Ave & W 40 St",
+    "lat":40.76087502,
+    "lon":-74.00277668,
+    "capacity":76
+  },
+  {
+    "rank":53,
+    "station_id":"5348.06",
+    "total_trips":33321,
+    "name":"Kent Ave & N 3 St",
+    "lat":40.7179794098,
+    "lon":-73.9642744905,
+    "capacity":55
+  },
+  {
+    "rank":54,
+    "station_id":"7175.05",
+    "total_trips":33010,
+    "name":"Columbus Ave & W 72 St",
+    "lat":40.7770575,
+    "lon":-73.97898475,
+    "capacity":67
+  },
+  {
+    "rank":55,
+    "station_id":"6072.16",
+    "total_trips":32964,
+    "name":"Gansevoort St & Hudson St",
+    "lat":40.7393760079,
+    "lon":-74.0052080743,
+    "capacity":120
+  },
+  {
+    "rank":56,
+    "station_id":"5561.08",
+    "total_trips":32912,
+    "name":"Lafayette St & Jersey St",
+    "lat":40.72430527,
+    "lon":-73.99600983,
+    "capacity":60
+  },
+  {
+    "rank":57,
+    "station_id":"6182.02",
+    "total_trips":32883,
+    "name":"W 20 St & 7 Ave",
+    "lat":40.74238787,
+    "lon":-73.99726235,
+    "capacity":44
+  },
+  {
+    "rank":58,
+    "station_id":"6122.09",
+    "total_trips":32765,
+    "name":"2 Ave & E 29 St",
+    "lat":40.741723511,
+    "lon":-73.9780926704,
+    "capacity":57
+  },
+  {
+    "rank":59,
+    "station_id":"4395.07",
+    "total_trips":32589,
+    "name":"Hanson Pl & Ashland Pl",
+    "lat":40.6850680731,
+    "lon":-73.977907598,
+    "capacity":57
+  },
+  {
+    "rank":60,
+    "station_id":"6064.08",
+    "total_trips":32381,
+    "name":"W 18 St & 6 Ave",
+    "lat":40.73971301,
+    "lon":-73.99456405,
+    "capacity":69
+  },
+  {
+    "rank":61,
+    "station_id":"5805.07",
+    "total_trips":32088,
+    "name":"7 Ave S & Bleecker St",
+    "lat":40.7321389629,
+    "lon":-74.0036380291,
+    "capacity":87
+  },
+  {
+    "rank":62,
+    "station_id":"5755.14",
+    "total_trips":31859,
+    "name":"University Pl & E 8 St",
+    "lat":40.7314372409,
+    "lon":-73.9949034154,
+    "capacity":79
+  },
+  {
+    "rank":63,
+    "station_id":"6753.08",
+    "total_trips":31723,
+    "name":"1 Ave & E 62 St",
+    "lat":40.7612274,
+    "lon":-73.96094022,
+    "capacity":45
+  },
+  {
+    "rank":64,
+    "station_id":"5687.04",
+    "total_trips":31655,
+    "name":"MacDougal St & Prince St",
+    "lat":40.72710258,
+    "lon":-74.00297088,
+    "capacity":56
+  },
+  {
+    "rank":65,
+    "station_id":"7100.07",
+    "total_trips":31592,
+    "name":"5 Ave & E 72 St",
+    "lat":40.77282817,
+    "lon":-73.96685276,
+    "capacity":33
+  },
+  {
+    "rank":66,
+    "station_id":"6230.02",
+    "total_trips":31588,
+    "name":"1 Ave & E 38 St",
+    "lat":40.746202,
+    "lon":-73.971822,
+    "capacity":39
+  },
+  {
+    "rank":67,
+    "station_id":"5980.11",
+    "total_trips":31540,
+    "name":"Broadway & E 19 St",
+    "lat":40.73829,
+    "lon":-73.99006,
+    "capacity":99
+  },
+  {
+    "rank":68,
+    "station_id":"7260.09",
+    "total_trips":31304,
+    "name":"Amsterdam Ave & W 73 St",
+    "lat":40.7796680901,
+    "lon":-73.9809304476,
+    "capacity":54
+  },
+  {
+    "rank":69,
+    "station_id":"5184.08",
+    "total_trips":31221,
+    "name":"West St & Liberty St",
+    "lat":40.711444,
+    "lon":-74.014847,
+    "capacity":48
+  },
+  {
+    "rank":70,
+    "station_id":"6030.04",
+    "total_trips":31058,
+    "name":"W 13 St & 7 Ave",
+    "lat":40.73781509,
+    "lon":-73.99994661,
+    "capacity":47
+  },
+  {
+    "rank":71,
+    "station_id":"7059.08",
+    "total_trips":30938,
+    "name":"West End Ave & W 60 St",
+    "lat":40.77237,
+    "lon":-73.99005,
+    "capacity":39
+  },
+  {
+    "rank":72,
+    "station_id":"7207.08",
+    "total_trips":30745,
+    "name":"W 70 St & Amsterdam Ave",
+    "lat":40.77748046,
+    "lon":-73.98288594,
+    "capacity":43
+  },
+  {
+    "rank":73,
+    "station_id":"6233.10",
+    "total_trips":30733,
+    "name":"10 Ave & W 18 St",
+    "lat":40.744495,
+    "lon":-74.00656,
+    "capacity":78
+  },
+  {
+    "rank":74,
+    "station_id":"5820.08",
+    "total_trips":30474,
+    "name":"E 13 St & 2 Ave",
+    "lat":40.7315393746,
+    "lon":-73.9853024483,
+    "capacity":54
+  },
+  {
+    "rank":75,
+    "station_id":"5329.09",
+    "total_trips":30470,
+    "name":"Murray St & West St (NW Corner)",
+    "lat":40.715438,
+    "lon":-74.014077,
+    "capacity":74
+  },
+  {
+    "rank":76,
+    "station_id":"5303.06",
+    "total_trips":30452,
+    "name":"Clinton St & Grand St",
+    "lat":40.71559509,
+    "lon":-73.9870295,
+    "capacity":54
+  },
+  {
+    "rank":77,
+    "station_id":"6339.06",
+    "total_trips":30312,
+    "name":"W 25 St & 9 Ave",
+    "lat":40.7478326058,
+    "lon":-74.0005722644,
+    "capacity":68
+  },
+  {
+    "rank":78,
+    "station_id":"6197.11",
+    "total_trips":30244,
+    "name":"2 Ave & E 31 St",
+    "lat":40.74299,
+    "lon":-73.97711,
+    "capacity":81
+  },
+  {
+    "rank":79,
+    "station_id":"6089.07",
+    "total_trips":30201,
+    "name":"Lexington Ave & E 24 St",
+    "lat":40.74025878,
+    "lon":-73.98409214,
+    "capacity":79
+  },
+  {
+    "rank":80,
+    "station_id":"6676.02",
+    "total_trips":30193,
+    "name":"W 45 St & 8 Ave",
+    "lat":40.75929124,
+    "lon":-73.98859651,
+    "capacity":65
+  },
+  {
+    "rank":81,
+    "station_id":"6248.08",
+    "total_trips":29856,
+    "name":"5 Ave & E 30 St",
+    "lat":40.7459849,
+    "lon":-73.98629487,
+    "capacity":56
+  },
+  {
+    "rank":82,
+    "station_id":"5626.07",
+    "total_trips":29695,
+    "name":"E 7 St & Ave A",
+    "lat":40.72621788,
+    "lon":-73.98379855,
+    "capacity":45
+  },
+  {
+    "rank":83,
+    "station_id":"5343.11",
+    "total_trips":29675,
+    "name":"Orchard St & Grand St",
+    "lat":40.7173184039,
+    "lon":-73.9906775951,
+    "capacity":45
+  },
+  {
+    "rank":84,
+    "station_id":"5382.07",
+    "total_trips":29483,
+    "name":"Forsyth St & Grand St",
+    "lat":40.7177981774,
+    "lon":-73.9931613207,
+    "capacity":93
+  },
+  {
+    "rank":85,
+    "station_id":"5679.05",
+    "total_trips":29446,
+    "name":"Mercer St & Bleecker St",
+    "lat":40.7270636335,
+    "lon":-73.9966213703,
+    "capacity":67
+  },
+  {
+    "rank":86,
+    "station_id":"5515.02",
+    "total_trips":29275,
+    "name":"E 2 St & Ave B",
+    "lat":40.72217444,
+    "lon":-73.98368779,
+    "capacity":85
+  },
+  {
+    "rank":87,
+    "station_id":"5788.15",
+    "total_trips":29229,
+    "name":"4 Ave & E 12 St",
+    "lat":40.732647,
+    "lon":-73.99011,
+    "capacity":39
+  },
+  {
+    "rank":88,
+    "station_id":"5636.11",
+    "total_trips":28871,
+    "name":"Great Jones St",
+    "lat":40.72743423,
+    "lon":-73.99379025,
+    "capacity":23
+  },
+  {
+    "rank":89,
+    "station_id":"5854.09",
+    "total_trips":28788,
+    "name":"1 Ave & E 18 St",
+    "lat":40.733812192,
+    "lon":-73.9805442095,
+    "capacity":54
+  },
+  {
+    "rank":90,
+    "station_id":"6190.08",
+    "total_trips":28696,
+    "name":"9 Ave & W 18 St",
+    "lat":40.74317449,
+    "lon":-74.00366443,
+    "capacity":84
+  },
+  {
+    "rank":91,
+    "station_id":"5303.08",
+    "total_trips":28654,
+    "name":"Canal St & Rutgers St",
+    "lat":40.71427487,
+    "lon":-73.98990025,
+    "capacity":45
+  },
+  {
+    "rank":92,
+    "station_id":"6986.07",
+    "total_trips":28652,
+    "name":"Columbus Ave & W 59 St",
+    "lat":40.76931,
+    "lon":-73.98464,
+    "capacity":44
+  },
+  {
+    "rank":93,
+    "station_id":"5297.02",
+    "total_trips":28555,
+    "name":"Vesey Pl & River Terrace",
+    "lat":40.7153379,
+    "lon":-74.01658354,
+    "capacity":57
+  },
+  {
+    "rank":94,
+    "station_id":"5659.05",
+    "total_trips":28458,
+    "name":"E 10 St & Ave A",
+    "lat":40.72740794,
+    "lon":-73.98142006,
+    "capacity":107
+  },
+  {
+    "rank":95,
+    "station_id":"5626.13",
+    "total_trips":28379,
+    "name":"St Marks Pl & 1 Ave",
+    "lat":40.72779126,
+    "lon":-73.98564945,
+    "capacity":69
+  },
+  {
+    "rank":96,
+    "station_id":"6474.11",
+    "total_trips":28375,
+    "name":"E 40 St & 5 Ave",
+    "lat":40.752062307,
+    "lon":-73.9816324043,
+    "capacity":93
+  },
+  {
+    "rank":97,
+    "station_id":"6131.1",
+    "total_trips":28374,
+    "name":"E 24 St & Park Ave S",
+    "lat":40.74096374,
+    "lon":-73.98602213,
+    "capacity":79
+  },
+  {
+    "rank":98,
+    "station_id":"6224.06",
+    "total_trips":28230,
+    "name":"8 Ave & W 24 St",
+    "lat":40.7459107283,
+    "lon":-73.9980711043,
+    "capacity":39
+  },
+  {
+    "rank":99,
+    "station_id":"6224.05",
+    "total_trips":28154,
+    "name":"W 20 St & 8 Ave",
+    "lat":40.74345335,
+    "lon":-74.00004031,
+    "capacity":84
+  },
+  {
+    "rank":100,
+    "station_id":"6450.12",
+    "total_trips":28028,
+    "name":"8 Ave & W 33 St",
+    "lat":40.7515675714,
+    "lon":-73.9937690148,
+    "capacity":96
+  },
+  {
+    "rank":101,
+    "station_id":"6955.05",
+    "total_trips":27939,
+    "name":"W 54 St & 11 Ave",
+    "lat":40.768333,
+    "lon":-73.992573,
+    "capacity":59
+  },
+  {
+    "rank":102,
+    "station_id":"5863.07",
+    "total_trips":27806,
+    "name":"E 15 St & 3 Ave",
+    "lat":40.734232,
+    "lon":-73.986923,
+    "capacity":78
+  },
+  {
+    "rank":103,
+    "station_id":"6708.04",
+    "total_trips":27799,
+    "name":"Broadway & W 48 St",
+    "lat":40.7601773954,
+    "lon":-73.9848679304,
+    "capacity":103
+  },
+  {
+    "rank":104,
+    "station_id":"6953.08",
+    "total_trips":27799,
+    "name":"E 74 St & 1 Ave",
+    "lat":40.7689738,
+    "lon":-73.95482273,
+    "capacity":79
+  },
+  {
+    "rank":105,
+    "station_id":"5414.06",
+    "total_trips":27750,
+    "name":"Allen St & Rivington St",
+    "lat":40.72019576,
+    "lon":-73.98997825,
+    "capacity":42
+  },
+  {
+    "rank":106,
+    "station_id":"5721.01",
+    "total_trips":27715,
+    "name":"Sullivan St & Washington Sq",
+    "lat":40.73047747,
+    "lon":-73.99906065,
+    "capacity":57
+  },
+  {
+    "rank":107,
+    "station_id":"5746.14",
+    "total_trips":27691,
+    "name":"E 11 St & 1 Ave",
+    "lat":40.72953837,
+    "lon":-73.98426726,
+    "capacity":61
+  },
+  {
+    "rank":108,
+    "station_id":"5746.02",
+    "total_trips":27654,
+    "name":"E 10 St & 2 Ave",
+    "lat":40.7297080564,
+    "lon":-73.9865979552,
+    "capacity":41
+  },
+  {
+    "rank":109,
+    "station_id":"5553.10",
+    "total_trips":27634,
+    "name":"E 2 St & Ave A",
+    "lat":40.7230774907,
+    "lon":-73.9858362079,
+    "capacity":68
+  },
+  {
+    "rank":110,
+    "station_id":"6306.01",
+    "total_trips":27620,
+    "name":"W 20 St & 10 Ave",
+    "lat":40.745686,
+    "lon":-74.005141,
+    "capacity":49
+  },
+  {
+    "rank":111,
+    "station_id":"7212.05",
+    "total_trips":27485,
+    "name":"E 85 St & 3 Ave",
+    "lat":40.77801203,
+    "lon":-73.95407149,
+    "capacity":39
+  },
+  {
+    "rank":112,
+    "station_id":"5721.07",
+    "total_trips":27381,
+    "name":"Thompson St & Bleecker St",
+    "lat":40.7284005945,
+    "lon":-73.9996878058,
+    "capacity":61
+  },
+  {
+    "rank":113,
+    "station_id":"6364.10",
+    "total_trips":27343,
+    "name":"6 Ave & W 34 St",
+    "lat":40.74964,
+    "lon":-73.98805,
+    "capacity":67
+  },
+  {
+    "rank":114,
+    "station_id":"6215.07",
+    "total_trips":27319,
+    "name":"W 27 St & 6 Ave",
+    "lat":40.74526,
+    "lon":-73.99062,
+    "capacity":66
+  },
+  {
+    "rank":115,
+    "station_id":"5561.04",
+    "total_trips":27259,
+    "name":"Mott St & Prince St",
+    "lat":40.72317958,
+    "lon":-73.99480012,
+    "capacity":39
+  },
+  {
+    "rank":116,
+    "station_id":"5696.03",
+    "total_trips":27025,
+    "name":"Pier 40 - Hudson River Park",
+    "lat":40.7277140778,
+    "lon":-74.0112957358,
+    "capacity":23
+  },
+  {
+    "rank":117,
+    "station_id":"5294.04",
+    "total_trips":26895,
+    "name":"Henry St & Grand St",
+    "lat":40.714211,
+    "lon":-73.981095,
+    "capacity":36
+  },
+  {
+    "rank":118,
+    "station_id":"6889.12",
+    "total_trips":26862,
+    "name":"E 72 St & York Ave",
+    "lat":40.76663814,
+    "lon":-73.95348296,
+    "capacity":37
+  },
+  {
+    "rank":119,
+    "station_id":"5788.16",
+    "total_trips":26814,
+    "name":"E 11 St & 3 Ave",
+    "lat":40.73127,
+    "lon":-73.98849,
+    "capacity":80
+  },
+  {
+    "rank":120,
+    "station_id":"5175.08",
+    "total_trips":26778,
+    "name":"Fulton St & Broadway",
+    "lat":40.711066,
+    "lon":-74.009447,
+    "capacity":49
+  },
+  {
+    "rank":121,
+    "station_id":"7020.09",
+    "total_trips":26676,
+    "name":"1 Ave & E 78 St",
+    "lat":40.77140426,
+    "lon":-73.9535166,
+    "capacity":57
+  },
+  {
+    "rank":122,
+    "station_id":"6013.12",
+    "total_trips":26665,
+    "name":"Gramercy Park N & Gramercy Park E",
+    "lat":40.73795,
+    "lon":-73.98509,
+    "capacity":47
+  },
+  {
+    "rank":123,
+    "station_id":"6498.10",
+    "total_trips":26620,
+    "name":"E 47 St & 2 Ave",
+    "lat":40.75323098,
+    "lon":-73.97032517,
+    "capacity":102
+  },
+  {
+    "rank":124,
+    "station_id":"6839.15",
+    "total_trips":26214,
+    "name":"Central Park S & Grand Army Plaza",
+    "lat":40.764555,
+    "lon":-73.973473,
+    "capacity":96
+  },
+  {
+    "rank":125,
+    "station_id":"5779.10",
+    "total_trips":26180,
+    "name":"E 14 St & 1 Ave",
+    "lat":40.7313930336,
+    "lon":-73.9828670025,
+    "capacity":34
+  },
+  {
+    "rank":126,
+    "station_id":"5453.06",
+    "total_trips":26114,
+    "name":"Kenmare St & Elizabeth St",
+    "lat":40.72054,
+    "lon":-73.9949,
+    "capacity":54
+  },
+  {
+    "rank":127,
+    "station_id":"5703.13",
+    "total_trips":26060,
+    "name":"Ave A & E 11 St",
+    "lat":40.7285474502,
+    "lon":-73.9817592502,
+    "capacity":69
+  },
+  {
+    "rank":128,
+    "station_id":"5669.10",
+    "total_trips":25815,
+    "name":"St Marks Pl & 2 Ave",
+    "lat":40.7284186,
+    "lon":-73.98713956,
+    "capacity":73
+  },
+  {
+    "rank":129,
+    "station_id":"7014.12",
+    "total_trips":25743,
+    "name":"Broadway & W 61 St",
+    "lat":40.7700301026,
+    "lon":-73.9819684625,
+    "capacity":52
+  },
+  {
+    "rank":130,
+    "station_id":"6756.05",
+    "total_trips":25697,
+    "name":"W 44 St & 11 Ave",
+    "lat":40.762009,
+    "lon":-73.996975,
+    "capacity":79
+  },
+  {
+    "rank":131,
+    "station_id":"5847.10",
+    "total_trips":25584,
+    "name":"Greenwich St & Christopher St",
+    "lat":40.7326,
+    "lon":-74.00767,
+    "capacity":74
+  },
+  {
+    "rank":132,
+    "station_id":"5470.12",
+    "total_trips":25379,
+    "name":"North Moore St & Greenwich St",
+    "lat":40.7201952144,
+    "lon":-74.0103006363,
+    "capacity":44
+  },
+  {
+    "rank":133,
+    "station_id":"6022.04",
+    "total_trips":25354,
+    "name":"E 16 St & 5 Ave",
+    "lat":40.73726186,
+    "lon":-73.99238967,
+    "capacity":65
+  },
+  {
+    "rank":134,
+    "station_id":"5721.14",
+    "total_trips":25313,
+    "name":"LaGuardia Pl & W 3 St",
+    "lat":40.72917025,
+    "lon":-73.99810231,
+    "capacity":51
+  },
+  {
+    "rank":135,
+    "station_id":"7023.04",
+    "total_trips":25177,
+    "name":"W 59 St & 10 Ave",
+    "lat":40.770513,
+    "lon":-73.988038,
+    "capacity":117
+  },
+  {
+    "rank":136,
+    "station_id":"6107.08",
+    "total_trips":25077,
+    "name":"W 17 St & 7 Ave",
+    "lat":40.7405642363,
+    "lon":-73.9985257387,
+    "capacity":47
+  },
+  {
+    "rank":137,
+    "station_id":"5411.08",
+    "total_trips":24985,
+    "name":"Driggs Ave & N 9 St",
+    "lat":40.7181696945,
+    "lon":-73.9552013576,
+    "capacity":51
+  },
+  {
+    "rank":138,
+    "station_id":"5971.09",
+    "total_trips":24984,
+    "name":"E 22 St & 2 Ave",
+    "lat":40.7371691937,
+    "lon":-73.9812254906,
+    "capacity":49
+  },
+  {
+    "rank":139,
+    "station_id":"5445.02",
+    "total_trips":24972,
+    "name":"Suffolk St & Stanton St",
+    "lat":40.72066442,
+    "lon":-73.98517977,
+    "capacity":79
+  },
+  {
+    "rank":140,
+    "station_id":"6517.08",
+    "total_trips":24906,
+    "name":"W 42 St & 6 Ave",
+    "lat":40.75492,
+    "lon":-73.98455,
+    "capacity":54
+  },
+  {
+    "rank":141,
+    "station_id":"6884.06",
+    "total_trips":24881,
+    "name":"8 Ave & W 55 St",
+    "lat":40.765591,
+    "lon":-73.983846,
+    "capacity":71
+  },
+  {
+    "rank":142,
+    "station_id":"6816.07",
+    "total_trips":24874,
+    "name":"8 Ave & W 52 St",
+    "lat":40.76370739,
+    "lon":-73.9851615,
+    "capacity":31
+  },
+  {
+    "rank":143,
+    "station_id":"7323.09",
+    "total_trips":24869,
+    "name":"5 Ave & E 87 St",
+    "lat":40.7823226073,
+    "lon":-73.9598751068,
+    "capacity":39
+  },
+  {
+    "rank":144,
+    "station_id":"5947.04",
+    "total_trips":24832,
+    "name":"W 13 St & 5 Ave",
+    "lat":40.735445,
+    "lon":-73.99431,
+    "capacity":43
+  },
+  {
+    "rank":145,
+    "station_id":"5134.09",
+    "total_trips":24811,
+    "name":"Broadway & Kent Ave",
+    "lat":40.710888,
+    "lon":-73.968329,
+    "capacity":55
+  },
+  {
+    "rank":146,
+    "station_id":"6535.04",
+    "total_trips":24681,
+    "name":"W 34 St & Hudson Blvd E",
+    "lat":40.7551671907,
+    "lon":-74.0005990863,
+    "capacity":57
+  },
+  {
+    "rank":147,
+    "station_id":"7311.02",
+    "total_trips":24649,
+    "name":"Amsterdam Ave & W 79 St",
+    "lat":40.7829391,
+    "lon":-73.9786517,
+    "capacity":48
+  },
+  {
+    "rank":148,
+    "station_id":"5343.10",
+    "total_trips":24641,
+    "name":"Allen St & Hester St",
+    "lat":40.71606,
+    "lon":-73.99191,
+    "capacity":117
+  },
+  {
+    "rank":149,
+    "station_id":"5484.09",
+    "total_trips":24631,
+    "name":"Allen St & Stanton St",
+    "lat":40.722055,
+    "lon":-73.989111,
+    "capacity":49
+  },
+  {
+    "rank":150,
+    "station_id":"6578.01",
+    "total_trips":24631,
+    "name":"W 34 St & 11 Ave",
+    "lat":40.75594159,
+    "lon":-74.0021163,
+    "capacity":80
+  }
+]
