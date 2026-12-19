@@ -90,7 +90,7 @@ in Nov 16–22 (−40.22%), and Nov 26 alone had 14,775 trips vs 157,895 on the
 Thursday before (−90.64%). Baselines that copy last week therefore carry a
 normal week into a holiday week, which is part of what the test measures.
 
-More detail: [\`docs/data-notes.md\`](docs/data-notes.md).
+More detail: [`docs/data-notes.md`](docs/data-notes.md).
 
 **Targets.** Continuous: `departures`, `arrivals` (MAE, RMSE, WAPE) and
 `net_flow` (MAE, RMSE). WAPE = Σ|y − ŷ| / Σ|y|.
