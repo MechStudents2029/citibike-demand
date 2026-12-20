@@ -41,6 +41,9 @@ class _BaseDemandModel:
     def fit(self, X, y_departures, y_arrivals, y_net_flow=None) -> "_BaseDemandModel":
         Xf = _as_frame(X)
         self.feature_names_ = list(Xf.columns)
+        if isinstance(self, HGBDemandModel):
+            self.all_missing_cols_ = [c for c in Xf.columns if Xf[c].isna().all()]
+            Xf = self._fill_all_missing(Xf)
         self.dep_model_ = self._new_regressor().fit(Xf, np.asarray(y_departures, dtype=float))
         self.arr_model_ = self._new_regressor().fit(Xf, np.asarray(y_arrivals, dtype=float))
         if self.direct_net_flow:
@@ -53,10 +56,14 @@ class _BaseDemandModel:
         if not hasattr(self, "dep_model_"):
             raise RuntimeError("fit must be called before predict")
 
+    def _fill_all_missing(self, Xf: pd.DataFrame) -> pd.DataFrame:
+        cols = getattr(self, "all_missing_cols_", [])
+        return Xf.assign(**{c: 0.0 for c in cols}) if cols else Xf
+
     def predict(self, X) -> pd.DataFrame:
         """Return a DataFrame with `departures`, `arrivals`, `net_flow` predictions."""
         self._check_fitted()
-        Xf = _as_frame(X)[self.feature_names_]
+        Xf = self._fill_all_missing(_as_frame(X)[self.feature_names_])
         dep = np.clip(self.dep_model_.predict(Xf), 0.0, None)
         arr = np.clip(self.arr_model_.predict(Xf), 0.0, None)
         net = self.net_model_.predict(Xf) if self.direct_net_flow else arr - dep
@@ -83,7 +90,14 @@ class RidgeDemandModel(_BaseDemandModel):
 
 
 class HGBDemandModel(_BaseDemandModel):
-    """Histogram gradient boosting for departures and arrivals (NaN-aware)."""
+    """Histogram gradient boosting for departures and arrivals (NaN-aware).
+
+    A feature column that is entirely missing in the training data (for example
+    lat/lon when no station metadata is supplied) carries no information. Some
+    scikit-learn versions fail to bin such a column, so it is filled with 0 at
+    fit and predict time; partially missing columns keep their NaNs, which the
+    booster handles natively.
+    """
 
     name = "hgb"
 
