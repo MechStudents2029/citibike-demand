@@ -1,0 +1,1241 @@
+{
+  "split": {
+    "train": {
+      "start": "2026-10-01 00:00:00",
+      "end": "2026-11-16 23:00:00",
+      "rows": 169200
+    },
+    "test": {
+      "start": "2026-11-17 00:00:00",
+      "end": "2026-11-30 23:00:00",
+      "rows": 50400
+    },
+    "validation_protocol": {
+      "inner_train": {
+        "start": "2026-10-01 00:00:00",
+        "end": "2026-11-09 23:00:00",
+        "rows": 144000
+      },
+      "validation": {
+        "start": "2026-11-10 00:00:00",
+        "end": "2026-11-16 23:00:00",
+        "rows": 25200
+      },
+      "purpose": "risk-threshold tuning only; encodings and models for validation are fitted on inner_train"
+    }
+  },
+  "risk_threshold": 0.2,
+  "features": {
+    "horizon_24": [
+      "dep_lag_24",
+      "dep_lag_48",
+      "dep_lag_168",
+      "arr_lag_24",
+      "arr_lag_48",
+      "arr_lag_168",
+      "net_lag_24",
+      "net_lag_168",
+      "hour",
+      "hour_sin",
+      "hour_cos",
+      "dow",
+      "dow_sin",
+      "dow_cos",
+      "is_weekend",
+      "is_holiday",
+      "temp_c",
+      "precip_mm",
+      "wind_kmh",
+      "is_rain",
+      "heavy_rain",
+      "temp_diff_24h",
+      "precip_rolling_3h",
+      "capacity",
+      "lat",
+      "lon",
+      "station_train_dep_mean",
+      "station_train_arr_mean",
+      "station_train_net_mean",
+      "station_train_ebike_share",
+      "station_how_dep_mean",
+      "station_how_arr_mean",
+      "station_how_net_mean"
+    ],
+    "horizon_1": [
+      "dep_lag_24",
+      "dep_lag_48",
+      "dep_lag_168",
+      "arr_lag_24",
+      "arr_lag_48",
+      "arr_lag_168",
+      "net_lag_24",
+      "net_lag_168",
+      "dep_lag_1",
+      "dep_lag_2",
+      "dep_lag_3",
+      "arr_lag_1",
+      "arr_lag_2",
+      "arr_lag_3",
+      "net_lag_1",
+      "net_lag_2",
+      "net_lag_3",
+      "dep_roll3_mean",
+      "dep_roll24_mean",
+      "arr_roll3_mean",
+      "arr_roll24_mean",
+      "net_roll3_mean",
+      "net_roll24_mean",
+      "hour",
+      "hour_sin",
+      "hour_cos",
+      "dow",
+      "dow_sin",
+      "dow_cos",
+      "is_weekend",
+      "is_holiday",
+      "temp_c",
+      "precip_mm",
+      "wind_kmh",
+      "is_rain",
+      "heavy_rain",
+      "temp_diff_24h",
+      "precip_rolling_3h",
+      "capacity",
+      "lat",
+      "lon",
+      "station_train_dep_mean",
+      "station_train_arr_mean",
+      "station_train_net_mean",
+      "station_train_ebike_share",
+      "station_how_dep_mean",
+      "station_how_arr_mean",
+      "station_how_net_mean"
+    ],
+    "holidays": {
+      "2026-10-12": "Columbus Day",
+      "2026-11-11": "Veterans Day",
+      "2026-11-26": "Thanksgiving",
+      "2026-11-27": "Day After Thanksgiving"
+    },
+    "weather_note": "weather at the target hour is used as a known input (stand-in for a weather forecast)"
+  },
+  "baselines": {
+    "same_hour_yesterday": {
+      "departures": {
+        "mae": 4.5468,
+        "rmse": 7.0115,
+        "wape": 0.5256
+      },
+      "arrivals": {
+        "mae": 4.5722,
+        "rmse": 7.1232,
+        "wape": 0.5283
+      },
+      "net_flow": {
+        "mae": 4.1906,
+        "rmse": 6.3747
+      },
+      "imbalance_ratio": {
+        "mae": 0.07064,
+        "rmse": 0.10894
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.2926,
+          "recall": 0.2998,
+          "f1": 0.2961,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1333,
+          "tp": 390,
+          "fp": 943,
+          "fn": 911,
+          "tn": 48156,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.2924,
+          "recall": 0.298,
+          "f1": 0.2951,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1546,
+          "tp": 452,
+          "fp": 1094,
+          "fn": 1065,
+          "tn": 47789,
+          "n": 50400
+        }
+      }
+    },
+    "same_hour_last_week": {
+      "departures": {
+        "mae": 6.0173,
+        "rmse": 9.4651,
+        "wape": 0.6956
+      },
+      "arrivals": {
+        "mae": 6.0271,
+        "rmse": 9.5592,
+        "wape": 0.6964
+      },
+      "net_flow": {
+        "mae": 4.5478,
+        "rmse": 6.917
+      },
+      "imbalance_ratio": {
+        "mae": 0.07602,
+        "rmse": 0.1164
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.2555,
+          "recall": 0.3374,
+          "f1": 0.2908,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1718,
+          "tp": 439,
+          "fp": 1279,
+          "fn": 862,
+          "tn": 47820,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.2544,
+          "recall": 0.3309,
+          "f1": 0.2877,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1973,
+          "tp": 502,
+          "fp": 1471,
+          "fn": 1015,
+          "tn": 47412,
+          "n": 50400
+        }
+      }
+    },
+    "station_hour_of_week_mean": {
+      "departures": {
+        "mae": 5.2668,
+        "rmse": 8.4281,
+        "wape": 0.6088
+      },
+      "arrivals": {
+        "mae": 5.2656,
+        "rmse": 8.4893,
+        "wape": 0.6084
+      },
+      "net_flow": {
+        "mae": 3.596,
+        "rmse": 5.5597
+      },
+      "imbalance_ratio": {
+        "mae": 0.0597,
+        "rmse": 0.09135
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.4266,
+          "recall": 0.3482,
+          "f1": 0.3834,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1062,
+          "tp": 453,
+          "fp": 609,
+          "fn": 848,
+          "tn": 48490,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4363,
+          "recall": 0.3434,
+          "f1": 0.3844,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1194,
+          "tp": 521,
+          "fp": 673,
+          "fn": 996,
+          "tn": 48210,
+          "n": 50400
+        }
+      }
+    }
+  },
+  "models": {
+    "ridge_24h": {
+      "departures": {
+        "mae": 4.1353,
+        "rmse": 6.5959,
+        "wape": 0.4781
+      },
+      "arrivals": {
+        "mae": 4.1691,
+        "rmse": 6.6786,
+        "wape": 0.4817
+      },
+      "net_flow": {
+        "mae": 3.5701,
+        "rmse": 5.5624
+      },
+      "imbalance_ratio": {
+        "mae": 0.05926,
+        "rmse": 0.09133
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.4291,
+          "recall": 0.3467,
+          "f1": 0.3835,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1051,
+          "tp": 451,
+          "fp": 600,
+          "fn": 850,
+          "tn": 48499,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4433,
+          "recall": 0.3481,
+          "f1": 0.39,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1191,
+          "tp": 528,
+          "fp": 663,
+          "fn": 989,
+          "tn": 48220,
+          "n": 50400
+        }
+      },
+      "risk_tuned": {
+        "drain_risk": {
+          "precision": 0.3854,
+          "recall": 0.3866,
+          "f1": 0.386,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1305,
+          "tp": 503,
+          "fp": 802,
+          "fn": 798,
+          "tn": 48297,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.3835,
+          "recall": 0.4113,
+          "f1": 0.3969,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1627,
+          "tp": 624,
+          "fp": 1003,
+          "fn": 893,
+          "tn": 47880,
+          "n": 50400
+        }
+      },
+      "spec": {
+        "horizon_hours": 24,
+        "net_flow": "derived (arrivals - departures)",
+        "n_features": 33
+      },
+      "tuned_thresholds": {
+        "drain": 0.18,
+        "fill": 0.17
+      }
+    },
+    "hgb_24h": {
+      "departures": {
+        "mae": 3.874,
+        "rmse": 5.7774,
+        "wape": 0.4478
+      },
+      "arrivals": {
+        "mae": 3.9145,
+        "rmse": 5.9397,
+        "wape": 0.4523
+      },
+      "net_flow": {
+        "mae": 3.4439,
+        "rmse": 5.1616
+      },
+      "imbalance_ratio": {
+        "mae": 0.05762,
+        "rmse": 0.08679
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.5078,
+          "recall": 0.3259,
+          "f1": 0.397,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 835,
+          "tp": 424,
+          "fp": 411,
+          "fn": 877,
+          "tn": 48688,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4965,
+          "recall": 0.325,
+          "f1": 0.3928,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 993,
+          "tp": 493,
+          "fp": 500,
+          "fn": 1024,
+          "tn": 48383,
+          "n": 50400
+        }
+      },
+      "risk_tuned": {
+        "drain_risk": {
+          "precision": 0.3939,
+          "recall": 0.4366,
+          "f1": 0.4141,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1442,
+          "tp": 568,
+          "fp": 874,
+          "fn": 733,
+          "tn": 48225,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.3845,
+          "recall": 0.4311,
+          "f1": 0.4065,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1701,
+          "tp": 654,
+          "fp": 1047,
+          "fn": 863,
+          "tn": 47836,
+          "n": 50400
+        }
+      },
+      "spec": {
+        "horizon_hours": 24,
+        "net_flow": "derived (arrivals - departures)",
+        "n_features": 33
+      },
+      "tuned_thresholds": {
+        "drain": 0.155,
+        "fill": 0.15
+      }
+    },
+    "hgb_24h_direct": {
+      "departures": {
+        "mae": 3.874,
+        "rmse": 5.7774,
+        "wape": 0.4478
+      },
+      "arrivals": {
+        "mae": 3.9145,
+        "rmse": 5.9397,
+        "wape": 0.4523
+      },
+      "net_flow": {
+        "mae": 3.445,
+        "rmse": 5.1735
+      },
+      "imbalance_ratio": {
+        "mae": 0.05754,
+        "rmse": 0.08674
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.4988,
+          "recall": 0.3328,
+          "f1": 0.3993,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 868,
+          "tp": 433,
+          "fp": 435,
+          "fn": 868,
+          "tn": 48664,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.5063,
+          "recall": 0.3428,
+          "f1": 0.4088,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1027,
+          "tp": 520,
+          "fp": 507,
+          "fn": 997,
+          "tn": 48376,
+          "n": 50400
+        }
+      },
+      "risk_tuned": {
+        "drain_risk": {
+          "precision": 0.4153,
+          "recall": 0.4243,
+          "f1": 0.4198,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1329,
+          "tp": 552,
+          "fp": 777,
+          "fn": 749,
+          "tn": 48322,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4169,
+          "recall": 0.41,
+          "f1": 0.4134,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1492,
+          "tp": 622,
+          "fp": 870,
+          "fn": 895,
+          "tn": 48013,
+          "n": 50400
+        }
+      },
+      "spec": {
+        "horizon_hours": 24,
+        "net_flow": "direct",
+        "n_features": 33
+      },
+      "tuned_thresholds": {
+        "drain": 0.165,
+        "fill": 0.165
+      }
+    },
+    "hgb_1h": {
+      "departures": {
+        "mae": 3.1465,
+        "rmse": 4.7287,
+        "wape": 0.3637
+      },
+      "arrivals": {
+        "mae": 3.1744,
+        "rmse": 4.8257,
+        "wape": 0.3668
+      },
+      "net_flow": {
+        "mae": 3.2268,
+        "rmse": 4.843
+      },
+      "imbalance_ratio": {
+        "mae": 0.05415,
+        "rmse": 0.08216
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.5484,
+          "recall": 0.3397,
+          "f1": 0.4196,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 806,
+          "tp": 442,
+          "fp": 364,
+          "fn": 859,
+          "tn": 48735,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.5415,
+          "recall": 0.3527,
+          "f1": 0.4271,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 988,
+          "tp": 535,
+          "fp": 453,
+          "fn": 982,
+          "tn": 48430,
+          "n": 50400
+        }
+      },
+      "risk_tuned": {
+        "drain_risk": {
+          "precision": 0.5021,
+          "recall": 0.3666,
+          "f1": 0.4238,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 950,
+          "tp": 477,
+          "fp": 473,
+          "fn": 824,
+          "tn": 48626,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4736,
+          "recall": 0.4199,
+          "f1": 0.4451,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1345,
+          "tp": 637,
+          "fp": 708,
+          "fn": 880,
+          "tn": 48175,
+          "n": 50400
+        }
+      },
+      "spec": {
+        "horizon_hours": 1,
+        "net_flow": "derived (arrivals - departures)",
+        "n_features": 48
+      },
+      "tuned_thresholds": {
+        "drain": 0.185,
+        "fill": 0.17
+      }
+    },
+    "hgb_1h_direct": {
+      "departures": {
+        "mae": 3.1465,
+        "rmse": 4.7287,
+        "wape": 0.3637
+      },
+      "arrivals": {
+        "mae": 3.1744,
+        "rmse": 4.8257,
+        "wape": 0.3668
+      },
+      "net_flow": {
+        "mae": 3.2469,
+        "rmse": 4.8772
+      },
+      "imbalance_ratio": {
+        "mae": 0.05435,
+        "rmse": 0.08222
+      },
+      "risk_raw": {
+        "drain_risk": {
+          "precision": 0.5342,
+          "recall": 0.3482,
+          "f1": 0.4216,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 848,
+          "tp": 453,
+          "fp": 395,
+          "fn": 848,
+          "tn": 48704,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.5442,
+          "recall": 0.3612,
+          "f1": 0.4342,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1007,
+          "tp": 548,
+          "fp": 459,
+          "fn": 969,
+          "tn": 48424,
+          "n": 50400
+        }
+      },
+      "risk_tuned": {
+        "drain_risk": {
+          "precision": 0.4606,
+          "recall": 0.422,
+          "f1": 0.4404,
+          "base_rate": 0.0258,
+          "positives": 1301,
+          "predicted_positives": 1192,
+          "tp": 549,
+          "fp": 643,
+          "fn": 752,
+          "tn": 48456,
+          "n": 50400
+        },
+        "fill_risk": {
+          "precision": 0.4757,
+          "recall": 0.4258,
+          "f1": 0.4494,
+          "base_rate": 0.0301,
+          "positives": 1517,
+          "predicted_positives": 1358,
+          "tp": 646,
+          "fp": 712,
+          "fn": 871,
+          "tn": 48171,
+          "n": 50400
+        }
+      },
+      "spec": {
+        "horizon_hours": 1,
+        "net_flow": "direct",
+        "n_features": 48
+      },
+      "tuned_thresholds": {
+        "drain": 0.17,
+        "fill": 0.17
+      }
+    }
+  },
+  "threshold_tuning": {
+    "ridge_24h": {
+      "target_threshold": 0.2,
+      "drain_threshold": 0.18,
+      "fill_threshold": 0.17,
+      "validation": {
+        "n": 25200,
+        "drain_positives": 736,
+        "fill_positives": 868,
+        "drain_f1_raw": 0.44808743169398907,
+        "fill_f1_raw": 0.43368700265251997,
+        "drain_f1_tuned": 0.4528034066713981,
+        "fill_f1_tuned": 0.4518388791593695
+      }
+    },
+    "hgb_24h": {
+      "target_threshold": 0.2,
+      "drain_threshold": 0.155,
+      "fill_threshold": 0.15,
+      "validation": {
+        "n": 25200,
+        "drain_positives": 736,
+        "fill_positives": 868,
+        "drain_f1_raw": 0.43238993710691825,
+        "fill_f1_raw": 0.4463157894736843,
+        "drain_f1_tuned": 0.44872591671845863,
+        "fill_f1_tuned": 0.45924225028702637
+      }
+    },
+    "hgb_24h_direct": {
+      "target_threshold": 0.2,
+      "drain_threshold": 0.165,
+      "fill_threshold": 0.165,
+      "validation": {
+        "n": 25200,
+        "drain_positives": 736,
+        "fill_positives": 868,
+        "drain_f1_raw": 0.4473257698541329,
+        "fill_f1_raw": 0.4498607242339833,
+        "drain_f1_tuned": 0.46995273463875753,
+        "fill_f1_tuned": 0.4651162790697675
+      }
+    },
+    "hgb_1h": {
+      "target_threshold": 0.2,
+      "drain_threshold": 0.185,
+      "fill_threshold": 0.17,
+      "validation": {
+        "n": 25200,
+        "drain_positives": 736,
+        "fill_positives": 868,
+        "drain_f1_raw": 0.46275752773375595,
+        "fill_f1_raw": 0.46101694915254243,
+        "drain_f1_tuned": 0.4846671652954375,
+        "fill_f1_tuned": 0.474596533173939
+      }
+    },
+    "hgb_1h_direct": {
+      "target_threshold": 0.2,
+      "drain_threshold": 0.17,
+      "fill_threshold": 0.17,
+      "validation": {
+        "n": 25200,
+        "drain_positives": 736,
+        "fill_positives": 868,
+        "drain_f1_raw": 0.4828685258964143,
+        "fill_f1_raw": 0.4748603351955307,
+        "drain_f1_tuned": 0.49200833912439196,
+        "fill_f1_tuned": 0.4936014625228519
+      }
+    }
+  },
+  "best": {
+    "criterion": "lowest test net_flow MAE",
+    "baseline": "station_hour_of_week_mean",
+    "day_ahead_24h": "hgb_24h",
+    "hour_ahead_1h": "hgb_1h",
+    "best_departures_mae": "hgb_1h"
+  },
+  "slices": {
+    "models": [
+      "station_hour_of_week_mean",
+      "hgb_24h",
+      "hgb_1h"
+    ],
+    "definitions": {
+      "week": "normal week Nov 17-22, Thanksgiving week Nov 23-29, Nov 30 reported separately",
+      "weather": "dry: precip_mm == 0; rainy: precip_mm >= 1.0; light: 0 < precip_mm < 1.0",
+      "commute": "weekday commute peak: Mon-Fri and hour starting 07-09 or 17-19; off-peak: everything else",
+      "risk": "drain/fill F1 at the raw 0.20 predicted-ratio threshold"
+    },
+    "week": {
+      "normal_week_nov17_22": {
+        "station_hour_of_week_mean": {
+          "rows": 21600,
+          "mean_departures": 11.504,
+          "dep_mae": 3.5685,
+          "arr_mae": 3.5746,
+          "net_mae": 3.5976,
+          "drain_f1_raw": 0.4507,
+          "fill_f1_raw": 0.4688
+        },
+        "hgb_24h": {
+          "rows": 21600,
+          "mean_departures": 11.504,
+          "dep_mae": 3.5822,
+          "arr_mae": 3.6106,
+          "net_mae": 3.6645,
+          "drain_f1_raw": 0.4482,
+          "fill_f1_raw": 0.4593
+        },
+        "hgb_1h": {
+          "rows": 21600,
+          "mean_departures": 11.504,
+          "dep_mae": 3.2642,
+          "arr_mae": 3.2721,
+          "net_mae": 3.5291,
+          "drain_f1_raw": 0.4713,
+          "fill_f1_raw": 0.4851
+        }
+      },
+      "thanksgiving_week_nov23_29": {
+        "station_hour_of_week_mean": {
+          "rows": 25200,
+          "mean_departures": 6.303,
+          "dep_mae": 6.8271,
+          "arr_mae": 6.8177,
+          "net_mae": 3.6376,
+          "drain_f1_raw": 0.2644,
+          "fill_f1_raw": 0.2653
+        },
+        "hgb_24h": {
+          "rows": 25200,
+          "mean_departures": 6.303,
+          "dep_mae": 4.2197,
+          "arr_mae": 4.2739,
+          "net_mae": 3.2967,
+          "drain_f1_raw": 0.3062,
+          "fill_f1_raw": 0.287
+        },
+        "hgb_1h": {
+          "rows": 25200,
+          "mean_departures": 6.303,
+          "dep_mae": 3.0974,
+          "arr_mae": 3.1402,
+          "net_mae": 2.9973,
+          "drain_f1_raw": 0.3376,
+          "fill_f1_raw": 0.3325
+        }
+      },
+      "nov30_after_thanksgiving_week": {
+        "station_hour_of_week_mean": {
+          "rows": 3600,
+          "mean_departures": 7.963,
+          "dep_mae": 4.5339,
+          "arr_mae": 4.5471,
+          "net_mae": 3.2955,
+          "drain_f1_raw": 0.5,
+          "fill_f1_raw": 0.3922
+        },
+        "hgb_24h": {
+          "rows": 3600,
+          "mean_departures": 7.963,
+          "dep_mae": 3.2052,
+          "arr_mae": 3.2222,
+          "net_mae": 3.1504,
+          "drain_f1_raw": 0.3968,
+          "fill_f1_raw": 0.3529
+        },
+        "hgb_1h": {
+          "rows": 3600,
+          "mean_departures": 7.963,
+          "dep_mae": 2.7848,
+          "arr_mae": 2.8281,
+          "net_mae": 3.0187,
+          "drain_f1_raw": 0.339,
+          "fill_f1_raw": 0.369
+        }
+      }
+    },
+    "weather": {
+      "dry_precip_eq_0": {
+        "station_hour_of_week_mean": {
+          "rows": 45000,
+          "mean_departures": 9.396,
+          "dep_mae": 4.6003,
+          "arr_mae": 4.6019,
+          "net_mae": 3.5929,
+          "drain_f1_raw": 0.3976,
+          "fill_f1_raw": 0.4068
+        },
+        "hgb_24h": {
+          "rows": 45000,
+          "mean_departures": 9.396,
+          "dep_mae": 3.8695,
+          "arr_mae": 3.8994,
+          "net_mae": 3.5474,
+          "drain_f1_raw": 0.4054,
+          "fill_f1_raw": 0.4008
+        },
+        "hgb_1h": {
+          "rows": 45000,
+          "mean_departures": 9.396,
+          "dep_mae": 3.3106,
+          "arr_mae": 3.3356,
+          "net_mae": 3.381,
+          "drain_f1_raw": 0.4279,
+          "fill_f1_raw": 0.4315
+        }
+      },
+      "rainy_precip_ge_1": {
+        "station_hour_of_week_mean": {
+          "rows": 2550,
+          "mean_departures": 0.784,
+          "dep_mae": 13.2285,
+          "arr_mae": 13.0161,
+          "net_mae": 3.4422,
+          "drain_f1_raw": 0.125,
+          "fill_f1_raw": 0.087
+        },
+        "hgb_24h": {
+          "rows": 2550,
+          "mean_departures": 0.784,
+          "dep_mae": 4.0466,
+          "arr_mae": 4.2009,
+          "net_mae": 2.1439,
+          "drain_f1_raw": 0.125,
+          "fill_f1_raw": 0.3333
+        },
+        "hgb_1h": {
+          "rows": 2550,
+          "mean_departures": 0.784,
+          "dep_mae": 1.0445,
+          "arr_mae": 1.2153,
+          "net_mae": 1.3042,
+          "drain_f1_raw": 0.0,
+          "fill_f1_raw": 0.3636
+        }
+      },
+      "light_precip_between": {
+        "station_hour_of_week_mean": {
+          "rows": 2850,
+          "mean_departures": 3.91,
+          "dep_mae": 8.6668,
+          "arr_mae": 8.81,
+          "net_mae": 3.7831,
+          "drain_f1_raw": 0.2376,
+          "fill_f1_raw": 0.0833
+        },
+        "hgb_24h": {
+          "rows": 2850,
+          "mean_departures": 3.91,
+          "dep_mae": 3.7908,
+          "arr_mae": 3.8977,
+          "net_mae": 2.9729,
+          "drain_f1_raw": 0.0526,
+          "fill_f1_raw": 0.0968
+        },
+        "hgb_1h": {
+          "rows": 2850,
+          "mean_departures": 3.91,
+          "dep_mae": 2.4368,
+          "arr_mae": 2.3834,
+          "net_mae": 2.5114,
+          "drain_f1_raw": 0.0,
+          "fill_f1_raw": 0.1905
+        }
+      }
+    },
+    "commute": {
+      "weekday_commute_peak": {
+        "station_hour_of_week_mean": {
+          "rows": 9000,
+          "mean_departures": 15.373,
+          "dep_mae": 10.33,
+          "arr_mae": 10.5195,
+          "net_mae": 6.3864,
+          "drain_f1_raw": 0.4723,
+          "fill_f1_raw": 0.4709
+        },
+        "hgb_24h": {
+          "rows": 9000,
+          "mean_departures": 15.373,
+          "dep_mae": 6.5039,
+          "arr_mae": 6.7341,
+          "net_mae": 5.7116,
+          "drain_f1_raw": 0.4946,
+          "fill_f1_raw": 0.4908
+        },
+        "hgb_1h": {
+          "rows": 9000,
+          "mean_departures": 15.373,
+          "dep_mae": 5.1589,
+          "arr_mae": 5.2792,
+          "net_mae": 5.1753,
+          "drain_f1_raw": 0.5256,
+          "fill_f1_raw": 0.5347
+        }
+      },
+      "off_peak": {
+        "station_hour_of_week_mean": {
+          "rows": 41400,
+          "mean_departures": 7.189,
+          "dep_mae": 4.166,
+          "arr_mae": 4.1234,
+          "net_mae": 2.9894,
+          "drain_f1_raw": 0.2126,
+          "fill_f1_raw": 0.2257
+        },
+        "hgb_24h": {
+          "rows": 41400,
+          "mean_departures": 7.189,
+          "dep_mae": 3.3023,
+          "arr_mae": 3.3016,
+          "net_mae": 2.9509,
+          "drain_f1_raw": 0.2178,
+          "fill_f1_raw": 0.2284
+        },
+        "hgb_1h": {
+          "rows": 41400,
+          "mean_departures": 7.189,
+          "dep_mae": 2.7091,
+          "arr_mae": 2.7169,
+          "net_mae": 2.8032,
+          "drain_f1_raw": 0.224,
+          "fill_f1_raw": 0.2508
+        }
+      }
+    }
+  },
+  "permutation_importance": {
+    "definition": "increase in test MAE when one feature is permuted; n_repeats=3, random_state=42",
+    "hgb_24h": {
+      "departures": [
+        {
+          "feature": "station_how_dep_mean",
+          "mae_increase_mean": 5.7022,
+          "mae_increase_std": 0.0168
+        },
+        {
+          "feature": "precip_rolling_3h",
+          "mae_increase_mean": 0.4161,
+          "mae_increase_std": 0.0045
+        },
+        {
+          "feature": "dep_lag_168",
+          "mae_increase_mean": 0.1205,
+          "mae_increase_std": 0.0017
+        },
+        {
+          "feature": "wind_kmh",
+          "mae_increase_mean": 0.1106,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "arr_lag_168",
+          "mae_increase_mean": 0.1088,
+          "mae_increase_std": 0.0016
+        },
+        {
+          "feature": "temp_c",
+          "mae_increase_mean": 0.1013,
+          "mae_increase_std": 0.0007
+        },
+        {
+          "feature": "dow",
+          "mae_increase_mean": 0.0652,
+          "mae_increase_std": 0.0021
+        },
+        {
+          "feature": "hour",
+          "mae_increase_mean": 0.0486,
+          "mae_increase_std": 0.0021
+        },
+        {
+          "feature": "dep_lag_24",
+          "mae_increase_mean": 0.0435,
+          "mae_increase_std": 0.006
+        },
+        {
+          "feature": "is_holiday",
+          "mae_increase_mean": 0.0383,
+          "mae_increase_std": 0.0013
+        }
+      ],
+      "net_flow": [
+        {
+          "feature": "station_how_arr_mean",
+          "mae_increase_mean": 7.0381,
+          "mae_increase_std": 0.0172
+        },
+        {
+          "feature": "station_how_dep_mean",
+          "mae_increase_mean": 6.8222,
+          "mae_increase_std": 0.0047
+        },
+        {
+          "feature": "arr_lag_168",
+          "mae_increase_mean": 0.0999,
+          "mae_increase_std": 0.0011
+        },
+        {
+          "feature": "arr_lag_24",
+          "mae_increase_mean": 0.0778,
+          "mae_increase_std": 0.0056
+        },
+        {
+          "feature": "dep_lag_24",
+          "mae_increase_mean": 0.0725,
+          "mae_increase_std": 0.0029
+        },
+        {
+          "feature": "net_lag_168",
+          "mae_increase_mean": 0.0671,
+          "mae_increase_std": 0.0008
+        },
+        {
+          "feature": "precip_rolling_3h",
+          "mae_increase_mean": 0.0557,
+          "mae_increase_std": 0.0034
+        },
+        {
+          "feature": "dep_lag_168",
+          "mae_increase_mean": 0.055,
+          "mae_increase_std": 0.0016
+        },
+        {
+          "feature": "temp_c",
+          "mae_increase_mean": 0.0152,
+          "mae_increase_std": 0.0016
+        },
+        {
+          "feature": "is_holiday",
+          "mae_increase_mean": 0.0131,
+          "mae_increase_std": 0.0009
+        }
+      ]
+    },
+    "hgb_1h": {
+      "departures": [
+        {
+          "feature": "station_how_dep_mean",
+          "mae_increase_mean": 4.1238,
+          "mae_increase_std": 0.0164
+        },
+        {
+          "feature": "dep_lag_1",
+          "mae_increase_mean": 0.5702,
+          "mae_increase_std": 0.0025
+        },
+        {
+          "feature": "arr_lag_1",
+          "mae_increase_mean": 0.1236,
+          "mae_increase_std": 0.0016
+        },
+        {
+          "feature": "precip_rolling_3h",
+          "mae_increase_mean": 0.112,
+          "mae_increase_std": 0.0032
+        },
+        {
+          "feature": "arr_roll24_mean",
+          "mae_increase_mean": 0.078,
+          "mae_increase_std": 0.0032
+        },
+        {
+          "feature": "wind_kmh",
+          "mae_increase_mean": 0.0648,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "station_train_dep_mean",
+          "mae_increase_mean": 0.0592,
+          "mae_increase_std": 0.0013
+        },
+        {
+          "feature": "hour_sin",
+          "mae_increase_mean": 0.0528,
+          "mae_increase_std": 0.002
+        },
+        {
+          "feature": "dep_lag_168",
+          "mae_increase_mean": 0.0527,
+          "mae_increase_std": 0.0007
+        },
+        {
+          "feature": "station_how_net_mean",
+          "mae_increase_mean": 0.0503,
+          "mae_increase_std": 0.0017
+        }
+      ],
+      "net_flow": [
+        {
+          "feature": "station_how_arr_mean",
+          "mae_increase_mean": 4.9492,
+          "mae_increase_std": 0.0091
+        },
+        {
+          "feature": "station_how_dep_mean",
+          "mae_increase_mean": 4.7233,
+          "mae_increase_std": 0.0045
+        },
+        {
+          "feature": "arr_lag_1",
+          "mae_increase_mean": 0.6147,
+          "mae_increase_std": 0.0047
+        },
+        {
+          "feature": "dep_lag_1",
+          "mae_increase_mean": 0.5231,
+          "mae_increase_std": 0.0029
+        },
+        {
+          "feature": "dep_roll24_mean",
+          "mae_increase_mean": 0.0643,
+          "mae_increase_std": 0.001
+        },
+        {
+          "feature": "net_roll24_mean",
+          "mae_increase_mean": 0.0583,
+          "mae_increase_std": 0.002
+        },
+        {
+          "feature": "net_lag_168",
+          "mae_increase_mean": 0.0539,
+          "mae_increase_std": 0.0012
+        },
+        {
+          "feature": "arr_lag_168",
+          "mae_increase_mean": 0.0498,
+          "mae_increase_std": 0.0018
+        },
+        {
+          "feature": "precip_rolling_3h",
+          "mae_increase_mean": 0.0446,
+          "mae_increase_std": 0.0018
+        },
+        {
+          "feature": "arr_roll24_mean",
+          "mae_increase_mean": 0.0375,
+          "mae_increase_std": 0.001
+        }
+      ]
+    }
+  },
+  "runtime_seconds": 122.0
+}
