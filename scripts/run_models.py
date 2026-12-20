@@ -2,7 +2,7 @@
 """Evaluate the Day 2 models on the held-out test weeks (same split as Day 1).
 
 Usage:
-    python scripts/run_models.py [--summary]
+    python scripts/run_models.py [--summary]   (or: python -m citibike, to print the saved results)
 
 Reads  data/processed/hourly_panel.csv.gz, data/processed/stations.json
 Writes results/day2_models.json
@@ -36,6 +36,7 @@ from citibike import baselines as B  # noqa: E402
 from citibike import features as F  # noqa: E402
 from citibike import metrics as M  # noqa: E402
 from citibike.data import chronological_split, load_panel  # noqa: E402
+from citibike.summary import format_day2_summary
 from citibike.models import HGBDemandModel, RidgeDemandModel, tune_risk_thresholds  # noqa: E402
 
 VAL_START = "2026-11-10 00:00:00"
@@ -165,21 +166,6 @@ def permutation_importance(model, X: pd.DataFrame, y: np.ndarray, target: str, t
     ]
 
 
-def summarize(results: dict) -> str:
-    lines = [f"{'model':<28}{'dep MAE':>9}{'arr MAE':>9}{'net MAE':>9}{'drain F1':>10}{'fill F1':>9}{'drain F1*':>11}{'fill F1*':>10}"]
-    rows = [(f"baseline:{k}", v) for k, v in results["baselines"].items()] + list(results["models"].items())
-    for name, m in rows:
-        raw = m["risk_raw"] if "risk_raw" in m else m["risk"]["0.20"]
-        tuned = m.get("risk_tuned")
-        lines.append(
-            f"{name:<28}{m['departures']['mae']:>9.3f}{m['arrivals']['mae']:>9.3f}{m['net_flow']['mae']:>9.3f}"
-            f"{raw['drain_risk']['f1']:>10.3f}{raw['fill_risk']['f1']:>9.3f}"
-            f"{(tuned['drain_risk']['f1'] if tuned else float('nan')):>11.3f}{(tuned['fill_risk']['f1'] if tuned else float('nan')):>10.3f}"
-        )
-    lines.append("(* = risk thresholds tuned on the Nov 10-16 validation slice)")
-    return "\n".join(lines)
-
-
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--summary", action="store_true", help="print a compact comparison table instead of the full JSON")
@@ -293,7 +279,7 @@ def main(argv=None) -> None:
     out = ROOT / "results" / "day2_models.json"
     out.write_text(json.dumps(results, indent=2) + "\n")
     if args.summary:
-        print(summarize(results))
+        print(format_day2_summary(results))
     else:
         print(json.dumps({k: results[k] for k in ("best", "models", "slices")}, indent=1))
     print(f"wrote {out}", file=sys.stderr)
