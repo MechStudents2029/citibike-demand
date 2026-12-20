@@ -17,8 +17,9 @@ hours right matters to:
   trip, even when the system-wide bike count looks fine.
 
 This repo builds the forecasting stack step by step, with honest baselines
-first. **Status: Day 1 — data pipeline, hourly station panel, and three
-leak-free baselines on real Oct–Nov 2026 data.**
+first. **Status: Day 2 — leak-free horizon features and Ridge / gradient
+boosting models for 24 h day-ahead and 1 h ahead forecasts, with
+validation-tuned risk thresholds, on real Oct–Nov 2026 data.**
 
 ## Data
 
@@ -161,6 +162,108 @@ What the numbers say:
 - All three catch only about a third of true risk hours; there is clear room
   for models that use weather, holidays and recent station state.
 
+## Models (Day 2)
+
+Day 2 trains supervised models on top of the Day 1 panel. Two forecast
+horizons are supported by `citibike.features`:
+
+- **24 h (day-ahead planning):** only lags of 24 h or more (`dep_lag_24`,
+  `dep_lag_48`, `dep_lag_168`, the matching arrival lags, `net_lag_24`,
+  `net_lag_168`), 33 features.
+- **1 h (hour-ahead rebalancing):** the same features plus causal short lags
+  (`dep/arr/net_lag_1..3`) and rolling means over `[t-3..t-1]` and
+  `[t-24..t-1]`, 48 features.
+
+Both use calendar and holiday flags (Oct 12, Nov 11, Nov 26, Nov 27), weather,
+station capacity and location, and **train-only** station and
+station × hour-of-week target encodings fitted by `StationStatsEncoder`.
+Weather at the target hour is treated as known (a stand-in for a weather
+forecast at the 24 h horizon).
+
+Models: `RidgeDemandModel` (median imputation, standardisation, Ridge) and
+`HGBDemandModel` (HistGradientBoosting). Both fit departures and arrivals and
+derive `net_flow = arrivals − departures`; HGB can also fit `net_flow`
+directly (`direct_net_flow=True`). `tune_risk_thresholds` picks predicted-ratio
+cut-offs on a validation slice inside train (fit Oct 1 – Nov 9, validate
+Nov 10–16); the models are then refitted on the full train split and evaluated
+on test.
+
+### Results (held-out test, Nov 17–30, 2026)
+
+| Model | Horizon | Dep. MAE | Dep. RMSE | Dep. WAPE | Arr. MAE | Net MAE | Net RMSE |
+|---|---|---|---|---|---|---|---|
+| Same hour yesterday (Day 1) | – | 4.547 | 7.012 | 0.526 | 4.572 | 4.191 | 6.375 |
+| Same hour last week (Day 1) | – | 6.017 | 9.465 | 0.696 | 6.027 | 4.548 | 6.917 |
+| Station × hour-of-week mean (Day 1) | – | 5.267 | 8.428 | 0.609 | 5.266 | 3.596 | 5.560 |
+| Ridge | 24 h | 4.135 | 6.596 | 0.478 | 4.169 | 3.570 | 5.562 |
+| HGB, derived net flow | 24 h | 3.874 | 5.777 | 0.448 | 3.914 | **3.444** | **5.162** |
+| HGB, direct net flow | 24 h | 3.874 | 5.777 | 0.448 | 3.914 | 3.445 | 5.174 |
+| HGB, derived net flow | 1 h | **3.147** | **4.729** | **0.364** | **3.174** | **3.227** | **4.843** |
+| HGB, direct net flow | 1 h | 3.147 | 4.729 | 0.364 | 3.174 | 3.247 | 4.877 |
+
+Risk flags (true label at 0.20). "Tuned" uses the cut-offs chosen on validation:
+
+| Model | Drain F1 raw | Fill F1 raw | Tuned drain / fill cut-off | Drain F1 tuned | Fill F1 tuned |
+|---|---|---|---|---|---|
+| Station × hour-of-week mean (Day 1) | 0.383 | 0.384 | – | – | – |
+| Ridge 24 h | 0.384 | 0.390 | 0.180 / 0.170 | 0.386 | 0.397 |
+| HGB 24 h | 0.397 | 0.393 | 0.155 / 0.150 | 0.414 | 0.406 |
+| HGB 24 h direct | 0.399 | 0.409 | 0.165 / 0.165 | 0.420 | 0.413 |
+| HGB 1 h | 0.420 | 0.427 | 0.185 / 0.170 | 0.424 | 0.445 |
+| HGB 1 h direct | 0.422 | 0.434 | 0.170 / 0.170 | **0.440** | **0.449** |
+
+- HGB 1 h cuts departures MAE by 30.80% vs the best Day 1 departures baseline
+  (same hour yesterday) and net-flow MAE by 10.27% vs the best Day 1 net-flow
+  baseline (hour-of-week mean). HGB 24 h cuts them by 14.80% and 4.23%.
+- Direct and derived net flow are essentially tied on MAE; the direct variants
+  score slightly higher on tuned risk F1.
+- All tuned cut-offs are below 0.20, which raises recall and test F1.
+
+### Slice breakdown (test MAE, raw 0.20 risk F1)
+
+| Slice | Rows | Model | Dep. MAE | Net MAE | Drain F1 | Fill F1 |
+|---|---|---|---|---|---|---|
+| Normal week Nov 17–22 | 21,600 | hour-of-week mean | 3.568 | 3.598 | 0.451 | 0.469 |
+| | | HGB 24 h | 3.582 | 3.665 | 0.448 | 0.459 |
+| | | HGB 1 h | 3.264 | 3.529 | 0.471 | 0.485 |
+| Thanksgiving week Nov 23–29 | 25,200 | hour-of-week mean | 6.827 | 3.638 | 0.264 | 0.265 |
+| | | HGB 24 h | 4.220 | 3.297 | 0.306 | 0.287 |
+| | | HGB 1 h | 3.097 | 2.997 | 0.338 | 0.333 |
+| Dry hours (`precip_mm == 0`) | 45,000 | hour-of-week mean | 4.600 | 3.593 | 0.398 | 0.407 |
+| | | HGB 24 h | 3.870 | 3.547 | 0.405 | 0.401 |
+| | | HGB 1 h | 3.311 | 3.381 | 0.428 | 0.432 |
+| Rainy hours (`precip_mm >= 1.0`) | 2,550 | hour-of-week mean | 13.229 | 3.442 | 0.125 | 0.087 |
+| | | HGB 24 h | 4.047 | 2.144 | 0.125 | 0.333 |
+| | | HGB 1 h | 1.045 | 1.304 | 0.000 | 0.364 |
+| Weekday commute peaks (Mon–Fri, 07–09 & 17–19) | 9,000 | hour-of-week mean | 10.330 | 6.386 | 0.472 | 0.471 |
+| | | HGB 24 h | 6.504 | 5.712 | 0.495 | 0.491 |
+| | | HGB 1 h | 5.159 | 5.175 | 0.526 | 0.535 |
+| Off-peak | 41,400 | hour-of-week mean | 4.166 | 2.989 | 0.213 | 0.226 |
+| | | HGB 24 h | 3.302 | 2.951 | 0.218 | 0.228 |
+| | | HGB 1 h | 2.709 | 2.803 | 0.224 | 0.251 |
+
+In the normal week HGB 24 h is about level with the hour-of-week mean; its
+overall gain comes from Thanksgiving week and rainy hours, where demand
+dropped and the baseline kept predicting normal levels. Nov 30 is reported
+separately in `results/day2_models.json`.
+
+### Feature importance (permutation, test set)
+
+Top features by increase in test MAE when shuffled:
+
+- **HGB 24 h, departures:** `station_how_dep_mean` (5.702), `precip_rolling_3h`
+  (0.416), `dep_lag_168` (0.121), `wind_kmh` (0.111), `arr_lag_168` (0.109).
+- **HGB 24 h, net flow:** `station_how_arr_mean` (7.038), `station_how_dep_mean`
+  (6.822), `arr_lag_168` (0.100), `arr_lag_24` (0.078), `dep_lag_24` (0.073).
+- **HGB 1 h, departures:** `station_how_dep_mean` (4.124), `dep_lag_1` (0.570),
+  `arr_lag_1` (0.124), `precip_rolling_3h` (0.112), `arr_roll24_mean` (0.078).
+- **HGB 1 h, net flow:** `station_how_arr_mean` (4.949), `station_how_dep_mean`
+  (4.723), `arr_lag_1` (0.615), `dep_lag_1` (0.523), `dep_roll24_mean` (0.064).
+
+The station × hour-of-week encodings dominate; rain matters at 24 h, and the
+previous hour's counts matter at 1 h. Full top-10 lists and discussion:
+[`docs/modeling-notes.md`](docs/modeling-notes.md).
+
 ## Exploratory findings (measured)
 
 - **Rain:** 48 hours had precipitation ≥ 1.0 mm and 1,321 hours were dry.
@@ -188,6 +291,8 @@ pip install -e ".[dev]"
 
 python scripts/download_data.py     # downloads ~550 MB of zips, builds data/processed/
 python scripts/run_baselines.py     # writes results/day1_baselines.json
+python scripts/run_models.py       # writes results/day2_models.json
+python -m citibike                 # prints the Day 2 comparison table from results/day2_models.json
 
 pytest -q                           # offline, synthetic fixtures only
 ```
@@ -198,8 +303,12 @@ pytest -q                           # offline, synthetic fixtures only
 citibike/data.py        downloads, GBFS + weather parsing, chunked aggregation, dense panel, split
 citibike/baselines.py   three leak-free baselines
 citibike/metrics.py     MAE, RMSE, WAPE, imbalance ratio, risk flags, precision/recall/F1
-scripts/                download_data.py, run_baselines.py
-results/                day1_baselines.json, pipeline_stats.json, top150_stations.json
+citibike/features.py    leak-free 24 h / 1 h feature builder, train-only station encodings
+citibike/models.py      Ridge and HistGradientBoosting demand models, risk-threshold tuning
+citibike/summary.py     text summary of results/day2_models.json (python -m citibike)
+scripts/                download_data.py, run_baselines.py, run_models.py
+docs/                   data-notes.md (Day 1), modeling-notes.md (Day 2)
+results/                day1_baselines.json, day2_models.json, pipeline_stats.json, top150_stations.json
 tests/                  offline pytest suite
 ```
 
