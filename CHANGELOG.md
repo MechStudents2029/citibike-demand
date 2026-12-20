@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.2.0 — 2026-12-20 (Day 2)
+
+### Added
+- `citibike.features`: leak-free feature builder for two horizons. `horizon=24`
+  (day-ahead) uses only lags of 24 h or more; `horizon=1` (hour-ahead) adds
+  causal lags 1–3 h and rolling means over `[t-3..t-1]` and `[t-24..t-1]`.
+  Calendar and holiday flags (Oct 12, Nov 11, Nov 26, Nov 27), weather
+  features, station capacity/location, and train-only station and
+  station × hour-of-week target encodings (`StationStatsEncoder`,
+  `FeaturePipeline`) with fallbacks for unseen stations. Lags use wall-clock
+  hour labels, consistent with the DST fall-back bucket.
+- `citibike.models`: `RidgeDemandModel` (median imputation, standardisation,
+  Ridge) and `HGBDemandModel` (HistGradientBoosting), each predicting
+  departures and arrivals with outputs clipped at 0; HGB can fit `net_flow`
+  directly (`direct_net_flow=True`). `tune_risk_thresholds` selects
+  predicted-ratio cut-offs on validation data.
+- `scripts/run_models.py`: evaluates ridge_24h, hgb_24h, hgb_24h_direct,
+  hgb_1h and hgb_1h_direct on the Day 1 test split, tunes risk thresholds on
+  the Nov 10–16 validation slice (fit on Oct 1 – Nov 9, then refit on the full
+  train split), computes slice breakdowns and permutation feature importance,
+  and writes `results/day2_models.json`. `--summary` prints a compact table.
+- `citibike.summary` and `python -m citibike`: print the Day 2 comparison table
+  from the saved results. The package now exports its public API from
+  `citibike/__init__.py`.
+- `docs/modeling-notes.md`: Day 2 analysis of horizons, direct vs derived net
+  flow, threshold tuning, slices and feature importance.
+- Tests for features (no future leakage, train-only encodings, horizon lag
+  rules, holidays, weather, unseen stations), models, edge cases
+  (constant-zero targets, single-station panels, missing weather, tuning with
+  no positives, DST wall-clock lags) and the summary.
+- `scikit-learn>=1.5` added to dependencies.
+
+### Fixed
+- HistGradientBoosting no longer fails on scikit-learn 1.9 (Python 3.11 CI)
+  when a feature column is entirely missing in training; such columns are
+  filled with 0.
+
+### Results (held-out test Nov 17–30)
+- Departures MAE: HGB 1 h 3.147, HGB 24 h 3.874, Ridge 24 h 4.135, vs best
+  Day 1 baseline (same hour yesterday) 4.547.
+- Net-flow MAE: HGB 1 h 3.227 (direct 3.247), HGB 24 h 3.444 (direct 3.445),
+  Ridge 24 h 3.570, vs best Day 1 baseline (station × hour-of-week mean) 3.596.
+- Risk F1 with validation-tuned thresholds: HGB 1 h direct drain 0.440 /
+  fill 0.449, HGB 24 h direct 0.420 / 0.413, vs 0.383 / 0.384 for the best
+  Day 1 baseline at the raw 0.20 cut.
+- Gains are concentrated in Thanksgiving week (departures MAE 6.827 for the
+  hour-of-week mean vs 4.220 for HGB 24 h and 3.097 for HGB 1 h) and rainy
+  hours (13.229 vs 4.047 and 1.045).
+
 ## 0.1.0 — 2026-12-19 (Day 1)
 
 ### Added
