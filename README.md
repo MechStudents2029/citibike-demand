@@ -17,9 +17,9 @@ hours right matters to:
   trip, even when the system-wide bike count looks fine.
 
 This repo builds the forecasting stack step by step, with honest baselines
-first. **Status: Day 2 — leak-free horizon features and Ridge / gradient
-boosting models for 24 h day-ahead and 1 h ahead forecasts, with
-validation-tuned risk thresholds, on real Oct–Nov 2026 data.**
+first. **Status: Day 3 — probabilistic dock-risk classifiers, Platt/isotonic
+calibration, hourly Top-K rebalancing dispatch, and split-conformal prediction
+intervals (global & capacity-scaled), on real Oct–Nov 2026 data.**
 
 ## Data
 
@@ -264,6 +264,54 @@ The station × hour-of-week encodings dominate; rain matters at 24 h, and the
 previous hour's counts matter at 1 h. Full top-10 lists and discussion:
 [`docs/modeling-notes.md`](docs/modeling-notes.md).
 
+## Probabilistic risk, calibration, Top-K dispatch & conformal intervals (Day 3)
+
+Strictly leak-free three-way chronological split: **inner train** Oct 1–Nov 9
+(144,000 rows, fitting encoders/regressors/classifiers), **calibration/validation**
+Nov 10–16 (25,200 rows, fitting Platt/isotonic calibrators, F1 thresholds, and
+conformal quantiles), and **held-out test** Nov 17–30 (50,400 rows). Full math
+and slice analysis: [`docs/risk-uncertainty-notes.md`](docs/risk-uncertainty-notes.md)
+and [`results/day3_risk_uncertainty.json`](results/day3_risk_uncertainty.json).
+
+### Risk classification & calibration (held-out test, Nov 17–30)
+
+| Model | Drain PR-AUC | Drain Brier | Drain ECE | Drain F1* | Fill PR-AUC | Fill Brier | Fill ECE | Fill F1* |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `baseline_how_mean` | 0.3140 | — | — | 0.3798 | 0.3192 | — | — | 0.3851 |
+| `hgb_24h_reg_direct` | 0.3238 | — | — | 0.3834 | 0.3432 | — | — | 0.3953 |
+| `hgb_24h_clf_raw` | 0.3398 | 0.02349 | 0.01691 | 0.3846 | 0.3858 | 0.02642 | 0.01888 | 0.4085 |
+| `hgb_24h_clf_platt` | 0.3398 | 0.02062 | 0.00472 | 0.3825 | 0.3858 | 0.02320 | 0.00646 | 0.4063 |
+| `hgb_24h_clf_isotonic` | 0.3203 | 0.02076 | 0.00442 | 0.3844 | 0.3654 | 0.02332 | 0.00614 | 0.4060 |
+| `hgb_1h_reg_direct` | 0.3690 | — | — | 0.4060 | 0.3939 | — | — | 0.4343 |
+| `hgb_1h_clf_raw` | **0.3997** | 0.02147 | 0.01395 | 0.4163 | **0.4383** | 0.02447 | 0.01555 | **0.4370** |
+| `hgb_1h_clf_platt` | **0.3997** | **0.01948** | 0.00411 | 0.4160 | **0.4383** | **0.02206** | 0.00552 | 0.4309 |
+| `hgb_1h_clf_isotonic` | 0.3812 | 0.01960 | **0.00375** | **0.4185** | 0.4168 | 0.02212 | **0.00536** | 0.4366 |
+
+(* threshold tuned on the Nov 10–16 validation week. Platt scaling cuts ECE by
+~3×–3.6× and lowers Brier score while preserving exact ranking.)
+
+### Hourly Top-K rebalancing dispatch (held-out test)
+
+| Model | Drain P@10 | Drain R@10 | Drain Hit@10 | Drain R@20 | Fill P@10 | Fill R@10 | Fill Hit@10 | Fill R@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `baseline_how_mean` | 0.1333 | 0.3670 | 0.7430 | 0.4846 | 0.1494 | 0.3370 | 0.7215 | 0.4831 |
+| `hgb_24h_clf_platt` | 0.1301 | 0.3625 | 0.7336 | 0.5179 | 0.1494 | 0.3528 | 0.7306 | 0.5227 |
+| `hgb_1h_reg_direct` | 0.1327 | 0.3576 | 0.7150 | 0.4866 | 0.1580 | 0.3646 | 0.7397 | 0.5078 |
+| `hgb_1h_clf_platt` | **0.1351** | **0.3861** | **0.7617** | **0.5529** | **0.1649** | **0.3972** | **0.7763** | **0.5744** |
+
+### Split-conformal prediction intervals (held-out test)
+
+| Model & target | Nominal | Scale | Overall cov | Mean width | Normal wk | Thanksgiving wk | Peak | Off-peak |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `hgb_24h_direct` `net_flow` | 80% | global | 0.7801 | 11.21 | 0.7600 | 0.7944 | 0.5759 | 0.8245 |
+| `hgb_24h_direct` `net_flow` | 90% | global | 0.8883 | 16.59 | 0.8778 | 0.8955 | 0.7340 | 0.9219 |
+| `hgb_1h_direct` `net_flow` | 80% | global | 0.7892 | 10.83 | 0.7656 | 0.8070 | 0.6041 | 0.8294 |
+| `hgb_1h_direct` `net_flow` | 90% | global | 0.8933 | 16.08 | 0.8794 | 0.9037 | 0.7527 | 0.9238 |
+| `hgb_24h_direct` `departures` | 90% | global | 0.8512 | 15.19 | 0.8838 | 0.8160 | 0.6568 | 0.8934 |
+| `hgb_24h_direct` `departures` | 90% | capacity | 0.8601 | 16.89 | 0.8922 | 0.8267 | 0.6818 | 0.8989 |
+| `hgb_1h_direct` `departures` | 90% | global | 0.8723 | 13.16 | 0.8800 | 0.8613 | 0.7142 | 0.9067 |
+| `hgb_1h_direct` `departures` | 90% | capacity | 0.8757 | 14.51 | 0.8838 | 0.8649 | 0.7297 | 0.9075 |
+
 ## Exploratory findings (measured)
 
 - **Rain:** 48 hours had precipitation ≥ 1.0 mm and 1,321 hours were dry.
@@ -291,8 +339,10 @@ pip install -e ".[dev]"
 
 python scripts/download_data.py     # downloads ~550 MB of zips, builds data/processed/
 python scripts/run_baselines.py     # writes results/day1_baselines.json
-python scripts/run_models.py       # writes results/day2_models.json
-python -m citibike                 # prints the Day 2 comparison table from results/day2_models.json
+python scripts/run_models.py           # writes results/day2_models.json
+python scripts/run_risk_uncertainty.py # writes results/day3_risk_uncertainty.json
+python -m citibike                     # prints Day 2 comparison table
+python -m citibike --day3              # prints Day 3 risk, Top-K & conformal summary
 
 pytest -q                           # offline, synthetic fixtures only
 ```
@@ -305,10 +355,11 @@ citibike/baselines.py   three leak-free baselines
 citibike/metrics.py     MAE, RMSE, WAPE, imbalance ratio, risk flags, precision/recall/F1
 citibike/features.py    leak-free 24 h / 1 h feature builder, train-only station encodings
 citibike/models.py      Ridge and HistGradientBoosting demand models, risk-threshold tuning
-citibike/summary.py     text summary of results/day2_models.json (python -m citibike)
-scripts/                download_data.py, run_baselines.py, run_models.py
-docs/                   data-notes.md (Day 1), modeling-notes.md (Day 2)
-results/                day1_baselines.json, day2_models.json, pipeline_stats.json, top150_stations.json
+citibike/risk.py        HGB risk classifiers, Platt/isotonic calibrators, Top-K metrics, split-conformal intervals
+citibike/summary.py     text summaries of Day 2 and Day 3 results (python -m citibike [--day3])
+scripts/                download_data.py, run_baselines.py, run_models.py, run_risk_uncertainty.py
+docs/                   data-notes.md (Day 1), modeling-notes.md (Day 2), risk-uncertainty-notes.md (Day 3)
+results/                day1_baselines.json, day2_models.json, day3_risk_uncertainty.json, pipeline_stats.json, top150_stations.json
 tests/                  offline pytest suite
 ```
 
