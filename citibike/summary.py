@@ -32,3 +32,43 @@ def format_day2_summary(results: dict) -> str:
             f"24h={best['day_ahead_24h']}, 1h={best['hour_ahead_1h']}"
         )
     return "\n".join(lines)
+
+
+def format_day3_summary(results: dict) -> str:
+    """Comparison tables of Day 3 risk classification, Top-K dispatch, and conformal intervals."""
+    lines = ["=== Day 3: Risk Classification & Top-K Dispatch (held-out test) ==="]
+    for risk_key, label in (("drain_risk", "Drain risk"), ("fill_risk", "Fill risk")):
+        lines.append(f"\n[{label}]")
+        head = (
+            f"{'model':<24}{'PR-AUC':>8}{'ROC-AUC':>9}{'Brier':>9}{'ECE':>9}"
+            f"{'F1*':>8}{'P@10':>8}{'R@10':>8}{'Hit@10':>8}"
+        )
+        lines.append(head)
+        lines.append("-" * len(head))
+        for name, m in results["risk_classification"].items():
+            x = m[risk_key]
+            k10 = x["topk"]["by_k"]["10"]
+            lines.append(
+                f"{name:<24}{_f(x['pr_auc'], 4):>8}{_f(x['roc_auc'], 4):>9}"
+                f"{_f(x['brier'], 5):>9}{_f(x['ece'], 5):>9}{_f(x['f1_tuned'], 4):>8}"
+                f"{_f(k10['precision_at_k'], 4):>8}{_f(k10['recall_at_k'], 4):>8}{_f(k10['hit_rate_at_k'], 4):>8}"
+            )
+
+    lines.append("\n=== Day 3: Split-Conformal Prediction Intervals (held-out test) ===")
+    chead = f"{'model / target':<28}{'nom':>5}{'scale':>10}{'cov':>8}{'width':>8}{'norm wk':>9}{'TG wk':>9}{'peak':>8}"
+    lines.append(chead)
+    lines.append("-" * len(chead))
+    for mname, targets in results["conformal_intervals"].items():
+        for tname, covs in targets.items():
+            for ckey, scales in covs.items():
+                for sname, sdata in scales.items():
+                    ov = sdata["overall"]
+                    nw = sdata["slices"]["week"]["normal_week_nov17_22"]
+                    tw = sdata["slices"]["week"]["thanksgiving_week_nov23_29"]
+                    pk = sdata["slices"]["commute"]["weekday_commute_peak"]
+                    lines.append(
+                        f"{f'{mname} {tname}':<28}{ckey:>5}{sname:>10}"
+                        f"{_f(ov['coverage'], 4):>8}{_f(ov['mean_width'], 2):>8}"
+                        f"{_f(nw['coverage'], 4):>9}{_f(tw['coverage'], 4):>9}{_f(pk['coverage'], 4):>8}"
+                    )
+    return "\n".join(lines)

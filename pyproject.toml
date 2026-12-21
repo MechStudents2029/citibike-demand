@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "citibike-demand"
-version = "0.2.0"
+version = "0.3.0"
 description = "Predicting hourly Citi Bike station demand and empty/full dock risk from public trip data, GBFS capacities, and Open-Meteo weather"
 readme = "README.md"
 license = { text = "MIT" }
