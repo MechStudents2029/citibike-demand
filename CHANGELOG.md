@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.3.0 — 2026-12-21 (Day 3)
+
+### Added
+- `citibike.risk`:
+  - `HGBRiskClassifier`: two `HistGradientBoostingClassifier` models predicting
+    hourly `drain_risk` and `fill_risk` probabilities (0.20 imbalance threshold),
+    with all-missing feature handling and single-class fallback.
+  - Validation-only post-hoc probability calibrators (`PlattCalibrator`,
+    `IsotonicCalibrator`) and validation probability-threshold tuning
+    (`tune_probability_threshold`).
+  - Probabilistic and operational ranking metrics: `average_precision` (PR-AUC),
+    `roc_auc`, `brier_score`, `expected_calibration_error` (10-bin ECE with
+    reliability bin stats), and `hourly_topk_metrics` (Precision@K, Recall@K,
+    Hit Rate@K).
+  - `SplitConformalInterval` and `evaluate_intervals`: finite-sample
+    split-conformal prediction intervals supporting both global and
+    capacity-scaled nonconformity scores with optional lower clipping.
+- `scripts/run_risk_uncertainty.py`: strictly leak-free evaluation on inner
+  train (Oct 1–Nov 9), calibration/validation (Nov 10–16), and held-out test
+  (Nov 17–30), comparing Day 1 baseline, Day 2 regression-derived risk scores,
+  and Day 3 raw/Platt/isotonic classifiers plus 80%/90% split-conformal
+  intervals across week, weather, and commute slices; writes
+  `results/day3_risk_uncertainty.json`.
+- `citibike.summary.format_day3_summary` and `python -m citibike --day3`;
+  Day 3 public API exported from `citibike/__init__.py`.
+- `docs/risk-uncertainty-notes.md`: calibration math, finite-sample conformal
+  guarantee, measured Day 3 findings and distribution-shift limitations.
+- Offline unit tests in `tests/test_risk.py` and `tests/test_risk_edge_cases.py`
+  (92 tests total).
+
+### Results (held-out test, Nov 17–30, 2026)
+- Direct risk classification lifts PR-AUC to **0.3997** (drain) and **0.4383**
+  (fill) on HGB 1 h vs **0.3690 / 0.3939** for HGB 1 h regression-derived
+  scores and **0.3140 / 0.3192** for the hour-of-week baseline.
+- Platt calibration on HGB 1 h cuts 10-bin ECE from **0.01395 → 0.00411**
+  (drain) and **0.01555 → 0.00552** (fill) and lowers Brier score (**0.02147 →
+  0.01948** drain, **0.02447 → 0.02206** fill) while preserving exact ranking.
+- Hourly Top-10 dispatch with `hgb_1h_clf_platt` reaches Precision@10 **0.1351**
+  / Recall@10 **0.3861** / Hit@10 **0.7617** (drain) and Precision@10 **0.1649**
+  / Recall@10 **0.3972** / Hit@10 **0.7763** (fill).
+- Split-conformal 90% `net_flow` coverage (HGB 1 h global): **89.33%** overall
+  (**87.94%** normal week, **90.37%** Thanksgiving week; width 16.08). On 24 h
+  `departures`, Thanksgiving week shift drops 90% global coverage from
+  **88.38%** (normal week) to **81.60%**, and marginal intervals under-cover
+  weekday commute peaks (**75.27%** on 1 h `net_flow` at 90%).
+
 ## 0.2.0 — 2026-12-20 (Day 2)
 
 ### Added
