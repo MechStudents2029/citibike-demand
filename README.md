@@ -4,6 +4,10 @@
 
 **Predicting hourly Citi Bike station demand and empty/full dock risk from free, public data.**
 
+### [Open the live map → citibike-demand.vercel.app](https://citibike-demand.vercel.app)
+
+[![Map of 150 Citi Bike stations colored by calibrated drain risk at 8 am, with the top 10 dispatch picks ringed](docs/demo-map.png)](https://citibike-demand.vercel.app)
+
 Citi Bike stations swing between "no bikes" and "no free docks" over the day.
 Riders who find an empty station in the morning, or a full one at their
 destination, are the people rebalancing is meant to protect. Getting the next
@@ -17,9 +21,10 @@ hours right matters to:
   trip, even when the system-wide bike count looks fine.
 
 This repo builds the forecasting stack step by step, with honest baselines
-first. **Status: Day 3 — probabilistic dock-risk classifiers, Platt/isotonic
-calibration, hourly Top-K rebalancing dispatch, and split-conformal prediction
-intervals (global & capacity-scaled), on real Oct–Nov 2026 data.**
+first. **Status: Day 4 — an interactive map of
+hour-ahead forecasts for all 150 stations, on top of the Day 3 risk classifiers,
+calibration, Top-K dispatch and split-conformal intervals. Real Oct–Nov 2026 data
+throughout.**
 
 ## Data
 
@@ -312,6 +317,32 @@ and [`results/day3_risk_uncertainty.json`](results/day3_risk_uncertainty.json).
 | `hgb_1h_direct` `departures` | 90% | global | 0.8723 | 13.16 | 0.8800 | 0.8613 | 0.7142 | 0.9067 |
 | `hgb_1h_direct` `departures` | 90% | capacity | 0.8757 | 14.51 | 0.8838 | 0.8649 | 0.7297 | 0.9075 |
 
+## Interactive map (Day 4)
+
+[citibike-demand.vercel.app](https://citibike-demand.vercel.app) replays two 72-hour
+windows from the held-out test period: a regular week (Nov 17–19) and the
+Thanksgiving storm (Nov 25–27). Every prediction sits next to what happened.
+
+- **Four map layers:** calibrated risk, forecast, 90% interval width, and forecast error.
+- **Dispatch:** choose K from 5 to 50 and see hits, false alarms and misses for the
+  hour, plus average precision and recall over all 336 test hours.
+- **Station view:** predicted and observed values by hour with the 90% conformal band.
+- **Model results:** Day 1–3 comparison tables, reliability diagrams and coverage by slice.
+- **Keyboard:** Space plays, ←/→ step an hour, 1–4 switch layers, / finds a station,
+  Esc clears.
+
+The export refits the Day 3 models and refuses to write if they do not reproduce the
+published metrics. The basemap is built from NYC Open Data and Census boundaries, so
+the site needs no map token.
+
+```bash
+cd demo && npm ci
+npm run dev      # local server
+npm test && npm run build
+```
+
+Architecture, data schema and caveats: [`docs/demo-notes.md`](docs/demo-notes.md).
+
 ## Exploratory findings (measured)
 
 - **Rain:** 48 hours had precipitation ≥ 1.0 mm and 1,321 hours were dry.
@@ -341,10 +372,11 @@ python scripts/download_data.py     # downloads ~550 MB of zips, builds data/pro
 python scripts/run_baselines.py     # writes results/day1_baselines.json
 python scripts/run_models.py           # writes results/day2_models.json
 python scripts/run_risk_uncertainty.py # writes results/day3_risk_uncertainty.json
+python scripts/export_demo_data.py     # writes demo/public/data/ for the map
 python -m citibike                     # prints Day 2 comparison table
 python -m citibike --day3              # prints Day 3 risk, Top-K & conformal summary
 
-pytest -q                           # offline, synthetic fixtures only
+pytest -q                           # offline: synthetic fixtures and the committed demo data
 ```
 
 ## Layout
@@ -356,10 +388,14 @@ citibike/metrics.py     MAE, RMSE, WAPE, imbalance ratio, risk flags, precision/
 citibike/features.py    leak-free 24 h / 1 h feature builder, train-only station encodings
 citibike/models.py      Ridge and HistGradientBoosting demand models, risk-threshold tuning
 citibike/risk.py        HGB risk classifiers, Platt/isotonic calibrators, Top-K metrics, split-conformal intervals
+citibike/demo_export.py refit, reproduction check and JSON export for the map
 citibike/summary.py     text summaries of Day 2 and Day 3 results (python -m citibike [--day3])
-scripts/                download_data.py, run_baselines.py, run_models.py, run_risk_uncertainty.py
-docs/                   data-notes.md (Day 1), modeling-notes.md (Day 2), risk-uncertainty-notes.md (Day 3)
-results/                day1_baselines.json, day2_models.json, day3_risk_uncertainty.json, pipeline_stats.json, top150_stations.json
+scripts/                download_data.py, run_baselines.py, run_models.py, run_risk_uncertainty.py,
+                        build_demo_geo.py, export_demo_data.py
+demo/                   interactive map (Vite + TypeScript, no map token)
+docs/                   data-notes.md (Day 1), modeling-notes.md (Day 2), risk-uncertainty-notes.md (Day 3), demo-notes.md (Day 4)
+results/                day1_baselines.json, day2_models.json, day3_risk_uncertainty.json, pipeline_stats.json, top150_stations.json,
+                        station_neighborhoods.json
 tests/                  offline pytest suite
 ```
 
