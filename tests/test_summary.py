@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_public_api_exports():
     for name in citibike.__all__:
         assert hasattr(citibike, name), name
-    assert citibike.__version__ == "0.3.0"
+    assert citibike.__version__ == "0.4.0"
     assert citibike.FeaturePipeline(1).horizon == 1
     assert citibike.SplitConformalInterval(alpha=0.10).scale == "global"
 

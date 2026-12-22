@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 — 2026-12-22 (Day 4)
+
+### Added
+- Interactive map at <https://citibike-demand.vercel.app> (`demo/`, Vite and
+  TypeScript): four map layers, hour scrubber with playback, Top-K dispatch
+  simulator, station view with 90% conformal bands, model results, station search,
+  keyboard control, and dark and light themes.
+- `citibike.demo_export` and `scripts/export_demo_data.py`: refit the Day 3 hour-ahead
+  models, check 20 metrics against the published results, and export 150 stations ×
+  72 hours for two test windows.
+- `scripts/build_demo_geo.py`: basemap and station neighborhoods from NYC Open Data
+  and Census boundaries.
+- `tests/test_demo_export.py`, plus Vitest checks that the browser's Top-K numbers
+  match Python.
+- CI job that tests and builds the demo.
+- `docs/demo-notes.md`.
+
+### Changed
+- `.gitignore` now ignores only the top-level `data/`, so the demo bundles are tracked.
+
 ## 0.3.0 — 2026-12-21 (Day 3)
 
 ### Added
