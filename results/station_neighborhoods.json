@@ -1,0 +1,602 @@
+{
+ "6140.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6233.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5980.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6331.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6432.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "6492.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6948.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "5905.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "6072.06": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5905.14": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "6459.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6364.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6173.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5492.05": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "6912.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "6726.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5779.11": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "6450.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6602.03": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "6289.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5880.02": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5712.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5340.01": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "6526.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5712.03": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "6039.06": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "6098.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5276.04": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "6822.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island"
+ },
+ "6197.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "5374.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "6072.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6157.04": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5763.03": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "6459.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6257.03": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5679.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5308.04": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "6756.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "5989.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6747.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "5204.05": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "5593.01": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "6876.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Central Park"
+ },
+ "5382.06": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "6611.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6239.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "5379.10": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "6266.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6257.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "7116.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "6765.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5348.06": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "7175.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "6072.16": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5561.08": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "6182.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6122.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "4395.07": {
+  "borough": "Brooklyn",
+  "neighborhood": "Fort Greene"
+ },
+ "6064.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5805.07": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5755.14": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "6753.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island"
+ },
+ "5687.04": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "7100.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Central Park"
+ },
+ "6230.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "5980.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "7260.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "5184.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Financial District-Battery Park City"
+ },
+ "6030.04": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "7059.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "7207.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "6233.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5820.08": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5329.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Financial District-Battery Park City"
+ },
+ "5303.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "6339.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6197.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Murray Hill-Kips Bay"
+ },
+ "6089.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Gramercy"
+ },
+ "6676.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "6248.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5626.07": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5343.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "5382.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Chinatown-Two Bridges"
+ },
+ "5679.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5515.02": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5788.15": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5636.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5854.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Stuyvesant Town-Peter Cooper Village"
+ },
+ "6190.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5303.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Chinatown-Two Bridges"
+ },
+ "6986.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "5297.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Financial District-Battery Park City"
+ },
+ "5659.05": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5626.13": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "6474.11": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "6131.1": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6224.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6224.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "6450.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6955.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "5863.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Gramercy"
+ },
+ "6708.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "6953.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island"
+ },
+ "5414.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "5721.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5746.14": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5746.02": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5553.10": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "6306.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "7212.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Yorkville"
+ },
+ "5721.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "6364.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "6215.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5561.04": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "5696.03": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "5294.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "6889.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island"
+ },
+ "5788.16": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5175.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Financial District-Battery Park City"
+ },
+ "7020.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island"
+ },
+ "6013.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Gramercy"
+ },
+ "6498.10": {
+  "borough": "Manhattan",
+  "neighborhood": "East Midtown-Turtle Bay"
+ },
+ "6839.15": {
+  "borough": "Manhattan",
+  "neighborhood": "Central Park"
+ },
+ "5779.10": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5453.06": {
+  "borough": "Manhattan",
+  "neighborhood": "SoHo-Little Italy-Hudson Square"
+ },
+ "5703.13": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "5669.10": {
+  "borough": "Manhattan",
+  "neighborhood": "East Village"
+ },
+ "7014.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "6756.05": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "5847.10": {
+  "borough": "Manhattan",
+  "neighborhood": "West Village"
+ },
+ "5470.12": {
+  "borough": "Manhattan",
+  "neighborhood": "Tribeca-Civic Center"
+ },
+ "6022.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown South-Flatiron-Union Square"
+ },
+ "5721.14": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "7023.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side-Lincoln Square"
+ },
+ "6107.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "5411.08": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "5971.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Gramercy"
+ },
+ "5445.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "6517.08": {
+  "borough": "Manhattan",
+  "neighborhood": "Midtown-Times Square"
+ },
+ "6884.06": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "6816.07": {
+  "borough": "Manhattan",
+  "neighborhood": "Hell's Kitchen"
+ },
+ "7323.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Central Park"
+ },
+ "5947.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Greenwich Village"
+ },
+ "5134.09": {
+  "borough": "Brooklyn",
+  "neighborhood": "Williamsburg"
+ },
+ "6535.04": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ },
+ "7311.02": {
+  "borough": "Manhattan",
+  "neighborhood": "Upper West Side (Central)"
+ },
+ "5343.10": {
+  "borough": "Manhattan",
+  "neighborhood": "Chinatown-Two Bridges"
+ },
+ "5484.09": {
+  "borough": "Manhattan",
+  "neighborhood": "Lower East Side"
+ },
+ "6578.01": {
+  "borough": "Manhattan",
+  "neighborhood": "Chelsea-Hudson Yards"
+ }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Citi Bike dock risk, hour by hour</title>
+    <meta name="description" content="Interactive map of hour-ahead Citi Bike demand forecasts for 150 New York stations: calibrated risk, conformal intervals and top-K dispatch, checked against what happened." />
+    <meta name="theme-color" content="#0c1319" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Citi Bike dock risk <span>New York, November 2026</span></h1>
+      <div class="search">
+        <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Find a station" placeholder="Find a station" autocomplete="off" spellcheck="false" />
+        <kbd>/</kbd>
+        <ul id="results" role="listbox" aria-label="Stations" hidden></ul>
+      </div>
+      <nav>
+        <button id="open-model" type="button">Model results</button>
+        <button id="theme" type="button" aria-label="Switch to light theme"></button>
+        <a href="https://github.com/MechStudents2029/citibike-demand">Code</a>
+      </nav>
+    </header>
+    <main>
+      <aside class="rail left" aria-label="Map controls">
+        <section>
+          <h2>Map layer</h2>
+          <div id="layers" class="layers" role="radiogroup" aria-label="Map layer"></div>
+          <div id="variant" class="seg" role="group"></div>
+          <div id="legend"></div>
+        </section>
+        <section id="dispatch"></section>
+      </aside>
+      <div class="map" id="map">
+        <canvas id="base" aria-hidden="true"></canvas>
+        <canvas id="dots" role="img" aria-label="Map of 150 Citi Bike stations. Use station search to pick one from the keyboard."></canvas>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="fit" aria-label="Fit all stations">Fit</button>
+        </div>
+        <div class="scalebar" id="scalebar" aria-hidden="true"></div>
+        <div class="tip" id="tip" hidden></div>
+        <p class="status" id="status" role="status">Loading forecasts</p>
+      </div>
+      <aside class="rail right" id="panel" aria-label="Station details"></aside>
+    </main>
+    <footer class="time" aria-label="Hour of day">
+      <div class="clock">
+        <button id="play" type="button" aria-label="Play"></button>
+        <div>
+          <output id="hour">00:00</output>
+          <p id="day"></p>
+        </div>
+      </div>
+      <div id="strip" class="strip" role="slider" tabindex="0" aria-label="Hour" aria-valuemin="0"></div>
+      <div class="timeopts">
+        <div id="windows" class="seg" role="group" aria-label="Time window"></div>
+        <div id="speed" class="seg" role="group" aria-label="Playback speed"></div>
+      </div>
+    </footer>
+    <dialog id="model" aria-labelledby="model-title"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
